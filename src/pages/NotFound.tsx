@@ -45,6 +45,12 @@ export default function NotFound() {
           >
             Explore Portfolio
           </Link>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-3 border border-white/40 hover:border-white text-white text-xs uppercase tracking-[0.18em] font-semibold px-7 py-4 transition-colors"
+          >
+            Contact Studio
+          </Link>
         </div>
       </div>
     </section>

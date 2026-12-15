@@ -127,15 +127,21 @@ export default function Contact() {
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-white font-normal leading-[1.1] max-w-3xl mb-4">
               Every Story Begins With A Conversation.
             </h1>
-            <p className="text-white/80 text-sm sm:text-base max-w-xl leading-relaxed">
+            <p className="text-white/80 text-sm sm:text-base max-w-xl leading-relaxed mb-6">
               Reach out to Prabhu and our Bangalore studio team to discuss your celebration dates and vision.
             </p>
+            <a
+              href="#contact-form"
+              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] font-semibold text-white border-b border-white/40 pb-1.5 hover:border-white transition-colors"
+            >
+              Send an Enquiry <ArrowRight size={14} />
+            </a>
           </FadeIn>
         </div>
       </section>
 
       {/* 2. CONTACT + ENQUIRY SECTION */}
-      <section className="py-14 sm:py-24 bg-[#FFFFFF] border-b border-[#E2E6EC]">
+      <section id="contact-form" className="py-14 sm:py-24 bg-[#FFFFFF] border-b border-[#E2E6EC]">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* LEFT: Studio Introduction & Verified Contact Details */}

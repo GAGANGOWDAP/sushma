@@ -13,7 +13,8 @@ interface SEOProps {
 const DEFAULT_DESCRIPTION =
   'Sushma Digital Studio 21+ years of premier wedding photography, candid storytelling, 4K aerial drones, multi-camera live broadcast streaming, and LED wall productions in Bangalore led by State Honor Karnataka Chayarathna awardee Prabhu.';
 
-const DEFAULT_IMAGE = 'https://sushmadigitalstudio.com/founder-portrait.jpg';
+const SITE_URL = 'https://gagangowdap.github.io/sushma';
+const DEFAULT_IMAGE = `${SITE_URL}/founder-portrait.jpg`;
 
 export const SEO = ({
   title,
@@ -26,7 +27,10 @@ export const SEO = ({
   const [location] = useLocation();
   const fullTitle = `${title} | Sushma Digital Studio`;
   const cleanPath = location === '/' ? '/' : location.replace(/\/$/, '');
-  const canonicalUrl = canonical || `https://sushmadigitalstudio.com${cleanPath}`;
+  const normalizedCanonical = canonical
+    ? canonical.replace('https://sushmadigitalstudio.com', SITE_URL)
+    : `${SITE_URL}${cleanPath}`;
+  const canonicalUrl = normalizedCanonical.replace(/([^:]\/)\/+/g, '$1');
 
   useEffect(() => {
     // 1. Title

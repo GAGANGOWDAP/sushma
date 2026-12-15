@@ -17,6 +17,8 @@ const services = [
     category: 'Wedding & Couples',
     desc: 'Cinematic pre-wedding shoot with creative concept direction, romantic location coverage, and HD video highlights.',
     img: assetUrl('/portfolio/KRJ05992.webp'),
+    aspect: 'aspect-[16/9]',
+    span: 'lg:col-span-8',
   },
   {
     id: 2,
@@ -25,6 +27,8 @@ const services = [
     category: 'Wedding & Events',
     desc: 'Complete event coverage combining traditional photography, 4K cinematic videography, and soulful candid moment captures.',
     img: assetUrl('/portfolio/0I0A3419.webp'),
+    aspect: 'aspect-[4/5]',
+    span: 'lg:col-span-6',
   },
   {
     id: 3,
@@ -33,6 +37,8 @@ const services = [
     category: 'Newborn & Fashion',
     desc: 'Creative baby photography, milestone portraiture, modelling portfolio creation, and custom studio lookbooks.',
     img: assetUrl('/portfolio/KRJ06075.webp'),
+    aspect: 'aspect-[4/3]',
+    span: 'lg:col-span-7',
   },
   {
     id: 4,
@@ -41,6 +47,8 @@ const services = [
     category: 'Portraiture',
     desc: 'High-end matrimony portraits and profile photography tailored to highlight personality and elegance.',
     img: assetUrl('/portfolio/0I0A3726-Edit.webp'),
+    aspect: 'aspect-[4/5]',
+    span: 'lg:col-span-5',
   },
   {
     id: 5,
@@ -49,6 +57,8 @@ const services = [
     category: 'Live Broadcast',
     desc: 'High-definition online live streaming for weddings, corporate events, and grand functions accessible worldwide.',
     img: assetUrl('/portfolio/0I0A3445.webp'),
+    aspect: 'aspect-[16/10]',
+    span: 'lg:col-span-8',
   },
   {
     id: 6,
@@ -57,6 +67,8 @@ const services = [
     category: 'Broadcast & Production',
     desc: 'Multi-camera live video mixing setup with real-time switching, titling, and broadcast-grade production control.',
     img: assetUrl('/portfolio/0I0A3971.webp'),
+    aspect: 'aspect-[4/3]',
+    span: 'lg:col-span-6',
   },
   {
     id: 7,
@@ -65,6 +77,8 @@ const services = [
     category: 'Immersive Media',
     desc: 'Cutting-edge 360-degree virtual reality video recording providing an immersive 3D event experience.',
     img: assetUrl('/portfolio/KRJ06695.webp'),
+    aspect: 'aspect-[4/5]',
+    span: 'lg:col-span-5',
   },
   {
     id: 8,
@@ -73,6 +87,8 @@ const services = [
     category: 'Event Technology',
     desc: 'High-resolution indoor and outdoor LED screen setup for live event projection and dynamic video displays.',
     img: assetUrl('/portfolio/KRJ08037.webp'),
+    aspect: 'aspect-[16/10]',
+    span: 'lg:col-span-7',
   },
   {
     id: 9,
@@ -81,6 +97,8 @@ const services = [
     category: 'Aerial Footage',
     desc: 'Licensed 4K drone aerial photography and cinematic video sweeps for outdoor venues, grand weddings & events.',
     img: assetUrl('/portfolio/KRJ08273.webp'),
+    aspect: 'aspect-[16/9]',
+    span: 'lg:col-span-8',
   },
 ];
 
@@ -102,27 +120,44 @@ export default function Services() {
       <SEO
         title="Photography, Videography & Live Broadcast Services"
         description="Explore Sushma Digital Studio's 9 specialized services in Bangalore: Pre-Wedding, Candid Wedding Photography, 4K Drone Cinematography, HD Live Video Mixing, Webcasting, and LED Wall Displays."
-        canonical="https://sushmadigitalstudio.com/services"
+        canonical="https://gagangowdap.github.io/sushma/services"
       />
 
-      {/* Editorial Header */}
-      <section className="pt-32 sm:pt-40 pb-12 sm:pb-16 bg-[#FFFFFF] border-b border-[#E2E6EC]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
+      {/* 1. OPENING PHOTOGRAPHIC COMPOSITION */}
+      <section className="relative h-[64vh] min-h-[420px] w-full overflow-hidden bg-[#142C45] flex items-end">
+        <img
+          src={assetUrl('/portfolio/0I0A3419.webp')}
+          alt="Sushma Digital Studio wedding and event photography"
+          className="absolute inset-0 w-full h-full object-cover object-[center_25%] opacity-45"
+          fetchPriority="high"
+          decoding="sync"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(20,44,69,0.3) 0%, rgba(20,44,69,0.88) 100%)',
+          }}
+        />
+        <div className="relative z-10 w-full max-w-[1320px] mx-auto px-5 sm:px-8 md:px-12 pb-12 sm:pb-16 pt-28">
           <FadeIn>
-            <Breadcrumbs />
-            <span className="text-[#D92F26] text-xs uppercase tracking-[0.25em] font-semibold block mt-6 mb-3">
-              Craft &amp; Production
-            </span>
-            <h1 className="font-serif text-4xl sm:text-6xl text-[#142C45] font-normal leading-[1.1] max-w-4xl mb-5">
-              Photography, Cinema &amp; Live Broadcast Services
+            <div className="mb-4 text-white/80">
+              <Breadcrumbs />
+            </div>
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-white font-normal leading-[1.08] max-w-3xl mb-4">
+              The Art of Our Services
             </h1>
-            <p className="text-[#475569] text-base sm:text-lg max-w-2xl leading-relaxed">
-              Over two decades of experience combining heirloom wedding portraiture with broadcast-grade multi-camera production.
+            <p className="text-white/80 text-sm sm:text-base max-w-xl leading-relaxed">
+              Nine specialized disciplines uniting heirloom portraiture with broadcast-grade event production.
             </p>
           </FadeIn>
+        </div>
+      </section>
 
-          {/* Minimal Editorial Filter Bar */}
-          <div className="flex flex-wrap gap-6 mt-10 pt-6 border-t border-[#E2E6EC]">
+      {/* Category Filter Bar */}
+      <section className="bg-[#FFFFFF] border-b border-[#E2E6EC]">
+        <div className="w-full max-w-[1320px] mx-auto px-5 sm:px-8 md:px-12">
+          <nav aria-label="Service categories" className="flex flex-wrap gap-6 sm:gap-8 py-5">
             {categories.map((cat) => {
               const isActive = filter === cat;
               return (
@@ -140,41 +175,48 @@ export default function Services() {
                 </button>
               );
             })}
-          </div>
+          </nav>
         </div>
       </section>
 
-      {/* Alternating Editorial Service Rows */}
-      <section className="py-14 sm:py-20 bg-[#FFFFFF]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 divide-y divide-[#E2E6EC]">
+      {/* 2. NINE SERVICE STORIES: Varied asymmetric compositions */}
+      <section className="py-10 sm:py-16 bg-[#FFFFFF]">
+        <div className="w-full max-w-[1320px] mx-auto px-5 sm:px-8 md:px-12 divide-y divide-[#E2E6EC]">
           {filteredServices.map((svc, idx) => {
-            const isEven = idx % 2 === 1;
+            const isReversed = idx % 2 === 1;
+            const textSpan =
+              svc.span === 'lg:col-span-8'
+                ? 'lg:col-span-4'
+                : svc.span === 'lg:col-span-7'
+                ? 'lg:col-span-5'
+                : svc.span === 'lg:col-span-5'
+                ? 'lg:col-span-7'
+                : 'lg:col-span-6';
+
             return (
-              <FadeIn key={svc.id} delay={0.05}>
-                <article className="py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-                  <div className={`lg:col-span-6 ${isEven ? 'lg:order-2' : ''}`}>
-                    <div className="aspect-[4/3] overflow-hidden bg-[#F5F6F8]">
-                      <img
-                        src={svc.img}
-                        alt={svc.title}
-                        className="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-700"
-                        loading={idx < 2 ? 'eager' : 'lazy'}
-                        decoding="async"
-                      />
-                    </div>
+              <FadeIn key={svc.id} delay={0.04}>
+                <article className="py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                  <div className={`${svc.span} ${isReversed ? 'lg:order-2' : ''}`}>
+                    <img
+                      src={svc.img}
+                      alt={svc.title}
+                      className="w-auto max-w-full max-h-[440px] mx-auto block"
+                      loading={idx < 2 ? 'eager' : 'lazy'}
+                      decoding="async"
+                    />
                   </div>
 
-                  <div className={`lg:col-span-6 ${isEven ? 'lg:order-1' : ''}`}>
-                    <div className="flex items-center gap-4 mb-4">
-                      <span className="font-serif text-sm text-[#D92F26]">{svc.number}</span>
-                      <span className="text-xs uppercase tracking-[0.2em] text-[#64748B]">
-                        {svc.category}
-                      </span>
-                    </div>
-                    <h2 className="font-serif text-2xl sm:text-4xl text-[#142C45] font-normal leading-snug mb-4">
+                  <div className={`${textSpan} ${isReversed ? 'lg:order-1' : ''}`}>
+                    <span className="font-serif text-4xl sm:text-5xl text-[#D92F26]/85 block mb-4">
+                      {svc.number}
+                    </span>
+                    <p className="text-[11px] uppercase tracking-[0.22em] text-[#64748B] mb-2">
+                      {svc.category}
+                    </p>
+                    <h2 className="font-serif text-2xl sm:text-3xl text-[#142C45] font-normal leading-snug mb-4">
                       {svc.title}
                     </h2>
-                    <p className="text-[#475569] text-base leading-relaxed mb-8 max-w-xl">
+                    <p className="text-[#475569] text-sm sm:text-base leading-relaxed mb-7">
                       {svc.desc}
                     </p>
                     <Link

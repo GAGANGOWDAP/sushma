@@ -6,6 +6,7 @@ import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { PageTransition, FadeIn } from '@/components/ui/motion';
 import { FAQSection } from '@/components/common/FAQSection';
 import { TESTIMONIALS_DATA } from '@/data/testimonials';
+import { assetUrl } from '@/lib/utils';
 
 export default function Testimonials() {
   return (
@@ -18,8 +19,8 @@ export default function Testimonials() {
 
       {/* Editorial Header */}
       <section className="pt-32 sm:pt-40 pb-14 sm:pb-20 bg-[#FFFFFF] border-b border-[#E2E6EC]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <FadeIn>
+        <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <FadeIn className="lg:col-span-7">
             <Breadcrumbs />
             <span className="text-[#D92F26] text-xs uppercase tracking-[0.25em] font-semibold block mt-6 mb-3">
               Client Words
@@ -31,6 +32,17 @@ export default function Testimonials() {
               Reflections from couples, families, and event directors across Karnataka who entrusted us with their most meaningful celebrations.
             </p>
           </FadeIn>
+          <FadeIn delay={0.1} className="lg:col-span-5">
+            <div className="aspect-[16/10] w-full overflow-hidden bg-[#F5F6F8]">
+              <img
+                src={assetUrl('/portfolio/KRJJ3948.webp')}
+                alt="Sacred garlands ceremony documented by Sushma Digital Studio"
+                className="w-full h-full object-cover"
+                fetchPriority="high"
+                decoding="sync"
+              />
+            </div>
+          </FadeIn>
         </div>
       </section>
 
@@ -41,7 +53,7 @@ export default function Testimonials() {
             {TESTIMONIALS_DATA.map((item, idx) => (
               <FadeIn key={item.name} delay={idx * 0.08}>
                 <blockquote className="border-l-2 border-[#D92F26] pl-6 sm:pl-8 py-2">
-                  <p className="font-serif italic text-lg sm:text-xl text-[#142C45] leading-relaxed mb-6">
+                  <p className="font-editorial-italic text-xl sm:text-2xl text-[#142C45] leading-relaxed mb-6">
                     &ldquo;{item.content}&rdquo;
                   </p>
                   <footer>

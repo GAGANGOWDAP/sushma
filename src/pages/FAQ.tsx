@@ -63,12 +63,31 @@ export default function FAQ() {
     return section.category === filter;
   });
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.flatMap((section) =>
+      section.items.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      }))
+    ),
+  };
+
   return (
     <PageTransition>
       <SEO
         title="Frequently Asked Questions | Sushma Digital Studio"
         description="Answers to common questions about wedding photography bookings, destination travel, 4K drone & live streaming, and archival album delivery at Sushma Digital Studio Bangalore."
-        canonical="https://sushmadigitalstudio.com/faq"
+        canonical="https://gagangowdap.github.io/sushma/faq"
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       {/* Editorial Header */}

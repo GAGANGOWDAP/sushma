@@ -64,8 +64,12 @@ const LEADERS_GALLERY = [
 
 export default function About() {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [awardLightboxIdx, setAwardLightboxIdx] = useState<number | null>(null);
 
-  const closeLightbox = useCallback(() => setLightboxIdx(null), []);
+  const closeLightbox = useCallback(() => {
+    setLightboxIdx(null);
+    setAwardLightboxIdx(null);
+  }, []);
   const nextImage = useCallback(() => {
     setLightboxIdx((prev) => (prev === null ? null : (prev + 1) % LEADERS_GALLERY.length));
   }, []);
@@ -74,15 +78,20 @@ export default function About() {
   }, []);
 
   useEffect(() => {
-    if (lightboxIdx === null) return;
+    if (lightboxIdx === null && awardLightboxIdx === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowRight') nextImage();
-      if (e.key === 'ArrowLeft') prevImage();
+      if (lightboxIdx !== null && e.key === 'ArrowRight') nextImage();
+      if (lightboxIdx !== null && e.key === 'ArrowLeft') prevImage();
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [lightboxIdx, closeLightbox, nextImage, prevImage]);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [lightboxIdx, awardLightboxIdx, closeLightbox, nextImage, prevImage]);
 
   return (
     <PageTransition>
@@ -168,38 +177,77 @@ export default function About() {
         </div>
       </section>
 
-      {/* 2. GENUINE AWARDS & RECOGNITION */}
+      {/* 2. GENUINE AWARDS & RECOGNITION ARCHIVE */}
       <section className="py-16 sm:py-24 bg-[#142C45] text-white">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <FadeIn className="mb-14 max-w-2xl">
+          <FadeIn className="mb-12 sm:mb-16 max-w-2xl">
             <span className="text-[#258FEA] text-xs uppercase tracking-[0.25em] font-semibold block mb-3">
-              Verified Honors
+              Recognition Archive
             </span>
             <h2 className="font-serif text-3xl sm:text-5xl text-white font-normal">
               Awards &amp; Certifications
             </h2>
           </FadeIn>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
-            {AWARDS.map((award, idx) => (
+          {/* Featured Dominant Certificate */}
+          <FadeIn className="border-t border-white/15 pt-10 pb-14 mb-14">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+              <div className="lg:col-span-7">
+                <button
+                  type="button"
+                  onClick={() => setAwardLightboxIdx(0)}
+                  className="w-full border border-white/15 bg-[#0E2034] p-5 sm:p-8 overflow-hidden block group focus:outline-none"
+                  aria-label={`View ${AWARDS[0].title} certificate`}
+                >
+                  <img
+                    src={AWARDS[0].img}
+                    alt={AWARDS[0].title}
+                    className="w-full h-auto max-h-[420px] object-contain mx-auto group-hover:scale-[1.015] transition-transform duration-500"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+              </div>
+              <div className="lg:col-span-5 lg:pl-2">
+                <p className="text-[#258FEA] text-xs uppercase tracking-[0.22em] font-medium mb-3">
+                  {AWARDS[0].issuer}
+                </p>
+                <h3 className="font-serif text-2xl sm:text-4xl text-white font-normal leading-snug mb-4">
+                  {AWARDS[0].title}
+                </h3>
+                <p className="text-white/75 text-sm sm:text-base leading-relaxed">
+                  {AWARDS[0].desc}
+                </p>
+              </div>
+            </div>
+          </FadeIn>
+
+          {/* Gallery-Wall Composition for Remaining 3 Certificates */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12 items-start">
+            {AWARDS.slice(1).map((award, idx) => (
               <FadeIn key={award.title} delay={idx * 0.08}>
                 <div className="border-t border-white/15 pt-6">
-                  <div className="aspect-[4/3] bg-[#0E2034] p-3 mb-5 overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setAwardLightboxIdx(idx + 1)}
+                    className="w-full border border-white/10 bg-[#0E2034] p-4 mb-5 overflow-hidden block group focus:outline-none"
+                    aria-label={`View ${award.title} certificate`}
+                  >
                     <img
                       src={award.img}
                       alt={award.title}
-                      className="w-full h-full object-contain"
+                      className="w-full h-auto max-h-[260px] object-contain mx-auto group-hover:scale-[1.015] transition-transform duration-500"
                       loading="lazy"
                       decoding="async"
                     />
-                  </div>
-                  <p className="text-[#258FEA] text-xs uppercase tracking-[0.18em] font-medium mb-1">
+                  </button>
+                  <p className="text-[#258FEA] text-[11px] uppercase tracking-[0.18em] font-medium mb-1.5">
                     {award.issuer}
                   </p>
-                  <h3 className="font-serif text-2xl text-white font-normal mb-2">
+                  <h3 className="font-serif text-xl text-white font-normal mb-2">
                     {award.title}
                   </h3>
-                  <p className="text-white/75 text-sm leading-relaxed">
+                  <p className="text-white/70 text-xs sm:text-sm leading-relaxed">
                     {award.desc}
                   </p>
                 </div>
@@ -261,6 +309,36 @@ export default function About() {
           },
         ]}
       />
+
+      <AnimatePresence>
+        {awardLightboxIdx !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-black/92 flex items-center justify-center p-4 select-none"
+            onClick={closeLightbox}
+          >
+            <button
+              onClick={closeLightbox}
+              className="absolute top-4 right-4 text-white/80 hover:text-white p-3 min-w-[44px] min-h-[44px] flex items-center justify-center"
+              aria-label="Close certificate lightbox"
+            >
+              <X size={24} />
+            </button>
+            <div className="flex flex-col items-center max-w-[90vw]" onClick={(e) => e.stopPropagation()}>
+              <img
+                src={AWARDS[awardLightboxIdx].img}
+                alt={AWARDS[awardLightboxIdx].title}
+                className="max-h-[82vh] max-w-[90vw] object-contain"
+              />
+              <p className="mt-3 font-serif text-sm text-white/90">
+                {AWARDS[awardLightboxIdx].title}
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {lightboxIdx !== null && (

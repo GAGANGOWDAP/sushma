@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sushmadigitalstudio.com/sitemap.xml
+Sitemap: https://gagangowdap.github.io/sushma/sitemap.xml

@@ -1,48 +1,53 @@
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { SEO } from '@/components/common/SEO';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
-import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { PageTransition, FadeIn } from '../components/ui/motion';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, ZoomIn, ChevronLeft, ChevronRight } from 'lucide-react';
-import { assetUrl } from '@/lib/utils';
+import { PageTransition, FadeIn } from '@/components/ui/motion';
 import { FAQSection } from '@/components/common/FAQSection';
+import { assetUrl } from '@/lib/utils';
+
+const GALLERY_IMAGES = [
+  { id: 1, aspect: 'aspect-[3/4]', span: 'md:col-span-5', src: '/portfolio/0I0A3419.webp', title: 'Royal Wedding Moments' },
+  { id: 2, aspect: 'aspect-[16/10]', span: 'md:col-span-7', src: '/portfolio/0I0A3445.webp', title: 'Grand Mandap Ceremony' },
+  { id: 3, aspect: 'aspect-square', span: 'md:col-span-4', src: '/portfolio/0I0A3726-Edit.webp', title: 'Bridal Portraiture' },
+  { id: 4, aspect: 'aspect-[3/4]', span: 'md:col-span-4', src: '/portfolio/0I0A3732.webp', title: 'Festive Rituals' },
+  { id: 5, aspect: 'aspect-[16/10]', span: 'md:col-span-4', src: '/portfolio/0I0A3971.webp', title: 'Emotional Nuptials' },
+  { id: 6, aspect: 'aspect-[16/10]', span: 'md:col-span-7', src: '/portfolio/0I0A4123.webp', title: 'Traditional Ceremony' },
+  { id: 7, aspect: 'aspect-[3/4]', span: 'md:col-span-5', src: '/portfolio/KRJ05992.webp', title: 'Pre-Wedding Stories' },
+  { id: 8, aspect: 'aspect-square', span: 'md:col-span-4', src: '/portfolio/KRJ06075.webp', title: 'Joyful Celebrations' },
+  { id: 9, aspect: 'aspect-square', span: 'md:col-span-4', src: '/portfolio/KRJ06111.webp', title: 'Couple Close-Up' },
+  { id: 10, aspect: 'aspect-[3/4]', span: 'md:col-span-4', src: '/portfolio/KRJ06695.webp', title: 'Heritage Mandap Photos' },
+  { id: 11, aspect: 'aspect-[16/10]', span: 'md:col-span-7', src: '/portfolio/KRJ08037.webp', title: 'Evening Reception' },
+  { id: 12, aspect: 'aspect-[3/4]', span: 'md:col-span-5', src: '/portfolio/KRJ08273.webp', title: 'Outdoor Couple Session' },
+];
 
 export default function Gallery() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
 
-  const galleryImages = [
-    { id: 1, aspect: 'aspect-[3/4]', src: '/portfolio/0I0A3419.webp', title: 'Royal Wedding Moments' },
-    { id: 2, aspect: 'aspect-[16/10]', src: '/portfolio/0I0A3445.webp', title: 'Grand Mandap Ceremony' },
-    { id: 3, aspect: 'aspect-square', src: '/portfolio/0I0A3726-Edit.webp', title: 'Bridal Portraiture' },
-    { id: 4, aspect: 'aspect-[3/4]', src: '/portfolio/0I0A3732.webp', title: 'Festive Rituals' },
-    { id: 5, aspect: 'aspect-[16/10]', src: '/portfolio/0I0A3971.webp', title: 'Emotional Nuptials' },
-    { id: 6, aspect: 'aspect-square', src: '/portfolio/0I0A4123.webp', title: 'Traditional Ceremony' },
-    { id: 7, aspect: 'aspect-[3/4]', src: '/portfolio/KRJ05992.webp', title: 'Pre-Wedding Stories' },
-    { id: 8, aspect: 'aspect-[16/10]', src: '/portfolio/KRJ06075.webp', title: 'Joyful Celebrations' },
-    { id: 9, aspect: 'aspect-square', src: '/portfolio/KRJ06111.webp', title: 'Couple Close-Up' },
-    { id: 10, aspect: 'aspect-[3/4]', src: '/portfolio/KRJ06695.webp', title: 'Heritage Mandap Photos' },
-    { id: 11, aspect: 'aspect-[16/10]', src: '/portfolio/KRJ08037.webp', title: 'Evening Reception' },
-    { id: 12, aspect: 'aspect-[3/4]', src: '/portfolio/KRJ08273.webp', title: 'Outdoor Couple Session' },
-  ];
-
   const handleClose = useCallback(() => setSelectedIndex(null), []);
   const handleNext = useCallback(() => {
-    setSelectedIndex((prev) => (prev === null ? null : (prev + 1) % galleryImages.length));
-  }, [galleryImages.length]);
+    setSelectedIndex((prev) => (prev === null ? null : (prev + 1) % GALLERY_IMAGES.length));
+  }, []);
   const handlePrev = useCallback(() => {
-    setSelectedIndex((prev) => (prev === null ? null : (prev - 1 + galleryImages.length) % galleryImages.length));
-  }, [galleryImages.length]);
+    setSelectedIndex((prev) => (prev === null ? null : (prev - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length));
+  }, []);
 
   useEffect(() => {
     if (selectedIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') handleClose();
       if (e.key === 'ArrowRight') handleNext();
       if (e.key === 'ArrowLeft') handlePrev();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [selectedIndex, handleClose, handleNext, handlePrev]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -59,7 +64,7 @@ export default function Gallery() {
     }
   };
 
-  const activeImage = selectedIndex !== null ? galleryImages[selectedIndex] : null;
+  const activeImage = selectedIndex !== null ? GALLERY_IMAGES[selectedIndex] : null;
 
   return (
     <PageTransition>
@@ -68,51 +73,53 @@ export default function Gallery() {
         description="Browse the high-resolution photo gallery of Sushma Digital Studio showcasing 21+ years of authentic wedding celebrations, cultural rituals, bridal portraits, and prestige ceremonies in Bangalore by Prabhu."
         canonical="https://sushmadigitalstudio.com/gallery"
       />
-      <section className="pt-36 sm:pt-40 pb-12 hero-triangular-pattern text-center border-b border-[#E2E6EC] relative overflow-hidden">
-        <div className="container mx-auto px-6 max-w-3xl relative z-10">
+
+      {/* Editorial Archive Header */}
+      <section className="pt-28 sm:pt-36 pb-10 sm:pb-14 bg-[#FFFFFF] border-b border-[#E2E6EC]">
+        <div className="w-full max-w-[1320px] mx-auto px-5 sm:px-8 md:px-10">
           <FadeIn>
-            <div className="flex justify-center mb-4">
-              <Breadcrumbs />
-            </div>
-            <span className="text-[#D92F26] text-xs uppercase tracking-[0.22em] font-semibold mb-3 block">
-              Curated Archive
+            <Breadcrumbs />
+            <span className="text-[#D92F26] text-xs uppercase tracking-[0.25em] font-semibold block mt-6 mb-3">
+              Visual Archive
             </span>
-            <h1 className="text-4xl sm:text-6xl font-serif text-[#142C45] mb-4">
+            <h1 className="font-serif text-4xl sm:text-6xl text-[#142C45] font-normal leading-[1.1] max-w-3xl mb-4">
               Visual Showcase &amp; Photography Gallery
             </h1>
-            <p className="text-[#64748B] text-sm sm:text-base leading-relaxed">
+            <p className="text-[#475569] text-sm sm:text-base max-w-xl leading-relaxed">
               An archive of captured emotion, sacred tradition, and cinematic light by Sushma Digital Studio.
             </p>
           </FadeIn>
         </div>
       </section>
 
-      <section className="py-16 pb-28 bg-[#FFFFFF]">
-        <div className="container mx-auto px-4 md:px-8 max-w-7xl">
+      {/* Varied-Proportion Photographic Archive */}
+      <section className="py-10 sm:py-16 bg-[#FFFFFF]">
+        <div className="w-full max-w-[1320px] mx-auto px-5 sm:px-8 md:px-10">
           <h2 className="sr-only">High-Resolution Wedding &amp; Ritual Photographs</h2>
-          <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6">
-            {galleryImages.map((img, i) => (
-              <FadeIn key={img.id} delay={(i % 4) * 0.05}>
-                <div 
-                  className="relative group overflow-hidden cursor-zoom-in break-inside-avoid bg-[#F5F6F8]"
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-y-10 md:gap-x-7 lg:gap-x-8 items-end">
+            {GALLERY_IMAGES.map((img, i) => (
+              <div key={img.id} className={img.span}>
+                <button
+                  type="button"
                   onClick={() => setSelectedIndex(i)}
+                  className="group block w-full text-left focus:outline-none"
+                  aria-label={`View ${img.title}`}
                 >
-                  <img 
-                    src={assetUrl(img.src)} 
-                    alt={img.title}
-                    className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading={i < 4 ? 'eager' : 'lazy'}
-                    decoding="async"
-                    fetchPriority={i < 2 ? 'high' : 'auto'}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 pointer-events-none">
-                    <h3 className="text-xs font-serif text-white flex items-center justify-between w-full font-normal">
-                      <span>{img.title}</span>
-                      <ZoomIn size={14} className="text-[#258FEA]" />
-                    </h3>
+                  <div className={`${img.aspect} w-full overflow-hidden bg-[#F5F6F8]`}>
+                    <img
+                      src={assetUrl(img.src)}
+                      alt={img.title}
+                      className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700"
+                      loading={i < 4 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      fetchPriority={i < 2 ? 'high' : 'auto'}
+                    />
                   </div>
-                </div>
-              </FadeIn>
+                  <p className="mt-2.5 text-xs uppercase tracking-[0.18em] text-[#64748B] group-hover:text-[#142C45] transition-colors">
+                    {img.title}
+                  </p>
+                </button>
+              </div>
             ))}
           </div>
         </div>
@@ -150,51 +157,54 @@ export default function Gallery() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-4 select-none"
+            className="fixed inset-0 z-50 bg-black/92 flex items-center justify-center p-4 select-none"
             onClick={handleClose}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
             <button
               onClick={handleClose}
-              className="absolute top-5 right-5 z-20 text-white/80 hover:text-white p-2.5 rounded-full bg-black/60 border border-white/20 transition-all hover:scale-110"
+              className="absolute top-5 right-5 z-20 text-white/80 hover:text-white p-2.5"
               aria-label="Close Lightbox"
             >
               <X size={24} />
             </button>
 
             <button
-              onClick={(e) => { e.stopPropagation(); handlePrev(); }}
-              className="absolute left-3 sm:left-6 z-20 text-white/80 hover:text-white p-2.5 rounded-full bg-black/60 border border-white/20 transition-all hover:scale-110"
+              onClick={(e) => {
+                e.stopPropagation();
+                handlePrev();
+              }}
+              className="absolute left-3 sm:left-6 z-20 text-white/80 hover:text-white p-2.5"
               aria-label="Previous image"
             >
-              <ChevronLeft size={24} />
+              <ChevronLeft size={28} />
             </button>
 
-            <div
-              className="flex flex-col items-center max-w-[90vw]"
-              onClick={(e) => e.stopPropagation()}
-            >
+            <div className="flex flex-col items-center max-w-[90vw]" onClick={(e) => e.stopPropagation()}>
               <img
                 src={assetUrl(activeImage.src)}
                 alt={activeImage.title}
-                className="max-h-[80vh] max-w-[90vw] object-contain rounded-lg shadow-2xl border border-white/10"
+                className="max-h-[80vh] max-w-[90vw] object-contain"
                 decoding="async"
               />
-              <div className="mt-3 flex items-center gap-4 text-white/90 text-xs sm:text-sm">
-                <span className="font-serif">{activeImage.title}</span>
+              <div className="mt-3 flex items-center gap-4 text-white/90 text-sm sm:text-base">
+                <span className="font-editorial-italic">{activeImage.title}</span>
                 <span className="text-white/50">
-                  {selectedIndex + 1} / {galleryImages.length}
+                  {selectedIndex + 1} / {GALLERY_IMAGES.length}
                 </span>
               </div>
             </div>
 
             <button
-              onClick={(e) => { e.stopPropagation(); handleNext(); }}
-              className="absolute right-3 sm:right-6 z-20 text-white/80 hover:text-white p-2.5 rounded-full bg-black/60 border border-white/20 transition-all hover:scale-110"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleNext();
+              }}
+              className="absolute right-3 sm:right-6 z-20 text-white/80 hover:text-white p-2.5"
               aria-label="Next image"
             >
-              <ChevronRight size={24} />
+              <ChevronRight size={28} />
             </button>
           </motion.div>
         )}

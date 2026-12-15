@@ -6,6 +6,7 @@ import { Breadcrumbs } from '@/components/common/Breadcrumbs';
 import { PageTransition, FadeIn } from '@/components/ui/motion';
 import { FAQSection } from '@/components/common/FAQSection';
 import { PRICING_PACKAGES } from '@/data/pricing';
+import { assetUrl } from '@/lib/utils';
 
 export default function Pricing() {
   return (
@@ -27,9 +28,18 @@ export default function Pricing() {
             <h1 className="font-serif text-4xl sm:text-6xl text-[#142C45] font-normal leading-[1.1] max-w-4xl mb-5">
               Bespoke Photography Collections
             </h1>
-            <p className="text-[#475569] text-base sm:text-lg max-w-2xl leading-relaxed">
+            <p className="text-[#475569] text-base sm:text-lg max-w-2xl leading-relaxed mb-10">
               Every celebration is unique. Our collections are structured to preserve your heritage with clarity, whether for an intimate portrait session or a multi-day royal wedding.
             </p>
+            <div className="aspect-[16/9] max-h-[420px] w-full overflow-hidden bg-[#F5F6F8]">
+              <img
+                src={assetUrl('/portfolio/0I0A4123.webp')}
+                alt="Traditional wedding ceremony documented by Sushma Digital Studio"
+                className="w-full h-full object-cover"
+                fetchPriority="high"
+                decoding="sync"
+              />
+            </div>
           </FadeIn>
         </div>
       </section>
@@ -60,7 +70,7 @@ export default function Pricing() {
                     <h2 className="font-serif text-3xl text-[#142C45] font-normal mb-2">
                       {pkg.name}
                     </h2>
-                    <p className="font-serif italic text-lg text-[#D92F26] mb-5">
+                    <p className="font-editorial-italic text-xl text-[#D92F26] mb-5">
                       {pkg.price}
                     </p>
                     <p className="text-sm text-[#475569] leading-relaxed pb-6 mb-6 border-b border-[#E2E6EC]">

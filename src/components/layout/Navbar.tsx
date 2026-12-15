@@ -18,7 +18,9 @@ export const Navbar = () => {
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const isTransparent = location === '/' && !isScrolled && !mobileMenuOpen;
+
+  return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   useEffect(() => {
@@ -41,6 +43,8 @@ export const Navbar = () => {
     { name: 'Contact', path: '/contact' },
   ];
 
+  const isTransparent = location === '/' && !isScrolled && !mobileMenuOpen;
+
   return (
     <>
       {/* Scroll progress bar in Signature Red */}
@@ -51,7 +55,9 @@ export const Navbar = () => {
 
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          isScrolled
+          isTransparent
+            ? 'bg-transparent border-b border-transparent py-4'
+            : isScrolled
             ? 'bg-white/95 backdrop-blur-md border-b border-[#E2E6EC] shadow-sm py-3'
             : 'bg-white/90 backdrop-blur-sm border-b border-[#E2E6EC]/70 py-4'
         }`}
@@ -65,10 +71,20 @@ export const Navbar = () => {
               className="h-10 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
             <div className="flex flex-col leading-tight">
-              <span className="font-serif text-lg sm:text-xl font-bold tracking-wide text-[#142C45] group-hover:text-[#D92F26] transition-colors">
+              <span
+                className={`font-serif text-lg sm:text-xl font-bold tracking-wide transition-colors ${
+                  isTransparent
+                    ? 'text-white group-hover:text-white/85'
+                    : 'text-[#142C45] group-hover:text-[#D92F26]'
+                }`}
+              >
                 Sushma
               </span>
-              <span className="text-[#D92F26] text-[10px] font-bold tracking-[0.22em] uppercase">
+              <span
+                className={`text-[10px] font-bold tracking-[0.22em] uppercase transition-colors ${
+                  isTransparent ? 'text-white/85' : 'text-[#D92F26]'
+                }`}
+              >
                 Digital Studio
               </span>
             </div>
@@ -78,12 +94,18 @@ export const Navbar = () => {
           <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
             {navLinks.map((link) => {
               const isActive = location === link.path;
-              return (
+              const isTransparent = location === '/' && !isScrolled && !mobileMenuOpen;
+
+  return (
                 <Link
                   key={link.path}
                   href={link.path}
                   className={`relative text-[12px] xl:text-[13px] tracking-[0.16em] uppercase transition-colors py-1 ${
-                    isActive
+                    isTransparent
+                      ? isActive
+                        ? 'text-white font-bold'
+                        : 'text-white/80 hover:text-white'
+                      : isActive
                       ? 'text-[#142C45] font-bold'
                       : 'text-[#64748B] hover:text-[#142C45]'
                   }`}
@@ -111,7 +133,11 @@ export const Navbar = () => {
 
           {/* Mobile Toggle */}
           <button
-            className="lg:hidden p-2 -mr-2 text-[#142C45] hover:text-[#D92F26] transition-colors"
+            className={`lg:hidden p-2 -mr-2 transition-colors ${
+              isTransparent
+                ? 'text-white hover:text-white/80'
+                : 'text-[#142C45] hover:text-[#D92F26]'
+            }`}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle Navigation Menu"
             data-testid="nav-mobile-toggle"
@@ -147,7 +173,9 @@ export const Navbar = () => {
         <div className="flex flex-col items-center justify-center flex-1 gap-6 p-6">
           {navLinks.map((link) => {
             const isActive = location === link.path;
-            return (
+            const isTransparent = location === '/' && !isScrolled && !mobileMenuOpen;
+
+  return (
               <Link
                 key={link.path}
                 href={link.path}

@@ -100,40 +100,51 @@ export default function Blog() {
         </section>
       )}
 
-      {/* Editorial Article Grid */}
-      <section className="py-14 sm:py-24 bg-[#FFFFFF] border-b border-[#E2E6EC]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-12">
-            {filteredPosts.map((post, idx) => (
-              <FadeIn key={post.id} delay={idx * 0.05}>
-                <Link href={`/blog/${post.id}`} className="group block border-b border-[#E2E6EC] pb-8 h-full flex flex-col justify-between">
-                  <div>
-                    <div className="aspect-[4/3] overflow-hidden bg-[#F5F6F8] mb-5">
-                      <img
-                        src={post.image}
-                        alt={post.title}
-                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
-                        loading="lazy"
-                        decoding="async"
-                      />
+      {/* Editorial Article Grid: Varied proportions */}
+      <section className="py-12 sm:py-20 bg-[#FFFFFF] border-b border-[#E2E6EC]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-12">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-y-12 md:gap-x-8 lg:gap-x-10 items-start">
+            {filteredPosts.map((post, idx) => {
+              const layouts = [
+                { span: 'md:col-span-7', aspect: 'aspect-[16/10]' },
+                { span: 'md:col-span-5', aspect: 'aspect-[4/5]' },
+                { span: 'md:col-span-4', aspect: 'aspect-[4/3]' },
+                { span: 'md:col-span-4', aspect: 'aspect-[3/4]' },
+                { span: 'md:col-span-4', aspect: 'aspect-[16/10]' },
+              ];
+              const layout = layouts[idx % layouts.length];
+
+              return (
+                <FadeIn key={post.id} delay={idx * 0.05} className={layout.span}>
+                  <Link href={`/blog/${post.id}`} className="group block border-b border-[#E2E6EC] pb-7 h-full flex flex-col justify-between">
+                    <div>
+                      <div className={`${layout.aspect} overflow-hidden bg-[#F5F6F8] mb-4`}>
+                        <img
+                          src={post.image}
+                          alt={post.title}
+                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                      <span className="text-[#D92F26] text-[11px] uppercase tracking-[0.2em] font-semibold block mb-2">
+                        {post.category}
+                      </span>
+                      <h3 className="font-serif text-xl sm:text-2xl text-[#142C45] font-normal leading-snug mb-2.5 group-hover:text-[#D92F26] transition-colors">
+                        {post.title}
+                      </h3>
+                      <p className="text-sm text-[#475569] leading-relaxed mb-4">
+                        {post.excerpt}
+                      </p>
                     </div>
-                    <span className="text-[#D92F26] text-[11px] uppercase tracking-[0.2em] font-semibold block mb-2">
-                      {post.category}
-                    </span>
-                    <h3 className="font-serif text-xl sm:text-2xl text-[#142C45] font-normal leading-snug mb-3 group-hover:text-[#D92F26] transition-colors">
-                      {post.title}
-                    </h3>
-                    <p className="text-sm text-[#475569] leading-relaxed mb-5">
-                      {post.excerpt}
-                    </p>
-                  </div>
-                  <div className="flex items-center justify-between text-xs uppercase tracking-[0.16em] text-[#64748B]">
-                    <span>{post.date}</span>
-                    <span>{post.readTime}</span>
-                  </div>
-                </Link>
-              </FadeIn>
-            ))}
+                    <div className="flex items-center justify-between text-xs uppercase tracking-[0.16em] text-[#64748B]">
+                      <span>{post.date}</span>
+                      <span>{post.readTime}</span>
+                    </div>
+                  </Link>
+                </FadeIn>
+              );
+            })}
           </div>
         </div>
       </section>

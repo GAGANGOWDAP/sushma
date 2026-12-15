@@ -68,11 +68,11 @@ export default function Portfolio() {
       />
 
       {/* 1. HERO: Full-viewport photographic hero */}
-      <section className="relative h-[100dvh] min-h-[600px] w-full overflow-hidden bg-[#142C45] flex items-end">
+      <section className="relative h-[100dvh] min-h-[580px] w-full overflow-hidden bg-[#142C45] flex items-end">
         <img
           src={assetUrl('/portfolio/0I0A3419.webp')}
           alt="Sushma Digital Studio fine-art wedding photography"
-          className="absolute inset-0 w-full h-full object-cover object-[center_25%] lg:object-center"
+          className="absolute inset-0 w-full h-full object-cover object-[center_18%] lg:object-center"
           fetchPriority="high"
           decoding="sync"
         />
@@ -80,19 +80,19 @@ export default function Portfolio() {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(20,44,69,0.3) 0%, rgba(20,44,69,0.2) 45%, rgba(20,44,69,0.88) 100%)',
+              'linear-gradient(180deg, rgba(20,44,69,0.25) 0%, rgba(20,44,69,0.18) 45%, rgba(20,44,69,0.88) 100%)',
           }}
         />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pb-14 sm:pb-20 pt-28">
+        <div className="relative z-10 w-full max-w-[1320px] mx-auto px-5 sm:px-8 md:px-10 pb-10 sm:pb-16 pt-24">
           <FadeIn>
-            <div className="mb-4 text-white/80">
+            <div className="mb-3 text-white/80">
               <Breadcrumbs />
             </div>
-            <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl text-white font-normal tracking-tight leading-[1.08] max-w-3xl mb-5">
+            <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl text-white font-normal tracking-tight leading-[1.08] max-w-md sm:max-w-2xl mb-3 sm:mb-4">
               Stories Worth Remembering.
             </h1>
-            <p className="text-white/80 text-sm sm:text-base max-w-xl leading-relaxed mb-8">
+            <p className="text-white/80 text-xs sm:text-base max-w-sm sm:max-w-xl leading-relaxed mb-6">
               Two decades of weddings, sacred rituals, and editorial portraiture across Bangalore and Karnataka.
             </p>
             <a
@@ -133,34 +133,18 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* 3. MAIN PORTFOLIO GALLERY: Height-balanced two-column masonry */}
+      {/* 3. MAIN PORTFOLIO GALLERY: Height-balanced natural-proportion masonry */}
       <section className="py-10 sm:py-14 bg-[#FFFFFF]">
-        <div className="w-full max-w-[1320px] mx-auto px-6 md:px-10">
+        <div className="w-full max-w-[1320px] mx-auto px-5 sm:px-8 md:px-10">
           {(() => {
             const weightForShape = (shape?: string) =>
               shape === 'tall' ? 1.25 : shape === 'wide' ? 0.65 : 1.0;
 
-            const leftCol: { item: (typeof filteredImages)[number]; index: number }[] = [];
-            const rightCol: { item: (typeof filteredImages)[number]; index: number }[] = [];
-            let leftHeight = 0;
-            let rightHeight = 0;
-
-            filteredImages.forEach((item, idx) => {
-              const w = weightForShape(item.shape);
-              if (leftHeight <= rightHeight) {
-                leftCol.push({ item, index: idx });
-                leftHeight += w;
-              } else {
-                rightCol.push({ item, index: idx });
-                rightHeight += w;
-              }
-            });
-
-            const renderItem = ({ item, index }: { item: (typeof filteredImages)[number]; index: number }) => (
+            const renderCard = (item: (typeof filteredImages)[number], idx: number) => (
               <div key={item.id}>
                 <button
                   type="button"
-                  onClick={() => setSelectedIndex(index)}
+                  onClick={() => setSelectedIndex(idx)}
                   className="group block w-full text-left focus:outline-none"
                   aria-label={`View ${item.title}`}
                 >
@@ -168,16 +152,16 @@ export default function Portfolio() {
                     <img
                       src={assetUrl(item.src)}
                       alt={item.title}
-                      className="w-full h-auto block object-cover group-hover:scale-[1.02] transition-transform duration-700"
-                      loading={index < 4 ? 'eager' : 'lazy'}
+                      className="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-700"
+                      loading={idx < 4 ? 'eager' : 'lazy'}
                       decoding="async"
                     />
                   </div>
-                  <div className="mt-2.5 flex items-baseline justify-between gap-4 border-b border-[#E2E6EC] pb-2">
-                    <h2 className="font-serif text-lg sm:text-xl text-[#142C45] font-normal group-hover:text-[#D92F26] transition-colors">
+                  <div className="mt-2 flex items-baseline justify-between gap-4 border-b border-[#E2E6EC] pb-2">
+                    <h2 className="font-serif text-base sm:text-lg text-[#142C45] font-normal group-hover:text-[#D92F26] transition-colors">
                       {item.title}
                     </h2>
-                    <span className="text-[11px] uppercase tracking-[0.2em] text-[#64748B] shrink-0">
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-[#64748B] shrink-0">
                       {item.category}
                     </span>
                   </div>
@@ -185,16 +169,49 @@ export default function Portfolio() {
               </div>
             );
 
+            // 2 balanced columns for tablet (md)
+            const mdCols: { item: (typeof filteredImages)[number]; idx: number }[][] = [[], []];
+            const mdHeights = [0, 0];
+            filteredImages.forEach((item, idx) => {
+              const target = mdHeights[0] <= mdHeights[1] ? 0 : 1;
+              mdCols[target].push({ item, idx });
+              mdHeights[target] += weightForShape(item.shape);
+            });
+
+            // 3 balanced columns for desktop (lg)
+            const lgCols: { item: (typeof filteredImages)[number]; idx: number }[][] = [[], [], []];
+            const lgHeights = [0, 0, 0];
+            filteredImages.forEach((item, idx) => {
+              const minIdx = lgHeights[0] <= lgHeights[1] && lgHeights[0] <= lgHeights[2]
+                ? 0
+                : lgHeights[1] <= lgHeights[2]
+                ? 1
+                : 2;
+              lgCols[minIdx].push({ item, idx });
+              lgHeights[minIdx] += weightForShape(item.shape);
+            });
+
             return (
               <>
-                {/* Mobile: single column */}
+                {/* Mobile (360px–767px): single column */}
                 <div className="flex flex-col gap-8 md:hidden">
-                  {filteredImages.map((item, index) => renderItem({ item, index }))}
+                  {filteredImages.map((item, idx) => renderCard(item, idx))}
                 </div>
-                {/* Tablet & Desktop: two balanced independent columns */}
-                <div className="hidden md:grid md:grid-cols-2 gap-7 lg:gap-8 items-start">
-                  <div className="flex flex-col gap-8">{leftCol.map(renderItem)}</div>
-                  <div className="flex flex-col gap-8">{rightCol.map(renderItem)}</div>
+                {/* Tablet (768px–1023px): 2 balanced columns */}
+                <div className="hidden md:grid lg:hidden md:grid-cols-2 gap-7 items-start">
+                  {mdCols.map((col, cIdx) => (
+                    <div key={cIdx} className="flex flex-col gap-8">
+                      {col.map(({ item, idx }) => renderCard(item, idx))}
+                    </div>
+                  ))}
+                </div>
+                {/* Desktop (1024px+): 3 balanced columns */}
+                <div className="hidden lg:grid lg:grid-cols-3 gap-8 items-start">
+                  {lgCols.map((col, cIdx) => (
+                    <div key={cIdx} className="flex flex-col gap-8">
+                      {col.map(({ item, idx }) => renderCard(item, idx))}
+                    </div>
+                  ))}
                 </div>
               </>
             );
@@ -268,8 +285,8 @@ export default function Portfolio() {
                 className="max-h-[80vh] max-w-[90vw] object-contain"
                 decoding="async"
               />
-              <div className="mt-3 flex items-center gap-4 text-white/90 text-xs sm:text-sm">
-                <span className="font-serif">{activeImage.title}</span>
+              <div className="mt-3 flex items-center gap-4 text-white/90 text-sm sm:text-base">
+                <span className="font-editorial-italic">{activeImage.title}</span>
                 <span className="text-white/50">
                   {selectedIndex + 1} / {filteredImages.length}
                 </span>
