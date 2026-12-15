@@ -101,7 +101,7 @@ export default function Home() {
             </h1>
             <Link
               href="/portfolio"
-              className="inline-flex items-center gap-3 bg-[#D92F26] hover:bg-[#c02820] text-white text-xs uppercase tracking-[0.2em] font-semibold px-7 py-3.5 transition-colors"
+              className="inline-flex items-center gap-3 bg-[#D92F26] hover:bg-[#c02820] active:opacity-90 text-white text-xs uppercase tracking-[0.2em] font-semibold px-7 py-3.5 transition-colors duration-200"
             >
               Explore Archive <ArrowRight size={14} />
             </Link>

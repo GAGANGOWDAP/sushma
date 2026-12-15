@@ -279,12 +279,19 @@ export default function Portfolio() {
             </button>
 
             <div className="flex flex-col items-center max-w-[90vw]" onClick={(e) => e.stopPropagation()}>
-              <img
-                src={assetUrl(activeImage.src)}
-                alt={activeImage.title}
-                className="max-h-[80vh] max-w-[90vw] object-contain"
-                decoding="async"
-              />
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={activeImage.src}
+                  src={assetUrl(activeImage.src)}
+                  alt={activeImage.title}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                  className="max-h-[80vh] max-w-[90vw] object-contain"
+                  decoding="async"
+                />
+              </AnimatePresence>
               <div className="mt-3 flex items-center gap-4 text-white/90 text-sm sm:text-base">
                 <span className="font-editorial-italic">{activeImage.title}</span>
                 <span className="text-white/50">
