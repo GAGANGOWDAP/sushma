@@ -67,8 +67,8 @@ export default function Portfolio() {
         canonical="https://sushmadigitalstudio.com/portfolio"
       />
 
-      {/* 1. HERO: Full-viewport photographic hero */}
-      <section className="relative h-[100dvh] min-h-[580px] w-full overflow-hidden bg-[#142C45] flex items-end">
+      {/* 1. HERO: Compact editorial photographic hero */}
+      <section className="relative w-full overflow-hidden bg-[#142C45] pt-28 sm:pt-36 pb-12 sm:pb-16">
         <img
           src={assetUrl('/portfolio/0I0A3419.webp')}
           alt="Sushma Digital Studio fine-art wedding photography"
@@ -84,7 +84,7 @@ export default function Portfolio() {
           }}
         />
 
-        <div className="relative z-10 w-full max-w-[1320px] mx-auto px-5 sm:px-8 md:px-10 pb-10 sm:pb-16 pt-24">
+        <div className="relative z-10 w-full max-w-[1320px] mx-auto px-5 sm:px-8 md:px-10">
           <FadeIn>
             <div className="mb-3 text-white/80">
               <Breadcrumbs />
