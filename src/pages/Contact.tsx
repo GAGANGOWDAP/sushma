@@ -1,18 +1,23 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Link } from 'wouter';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { ArrowRight, AlertCircle, CheckCircle2, MessageCircle } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 import { SEO } from '@/components/common/SEO';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
-import { PageTransition, FadeIn } from '@/components/ui/motion';
+import { PageTransition } from '@/components/ui/motion';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
 import { contactService } from '@/services/contactService';
 import { bookingService } from '@/services/bookingService';
 import { SOCIAL_LINKS } from '@/constants/social';
 import { assetUrl } from '@/lib/utils';
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const SERVICES = [
   'Pre-Wedding Photography & Videography',
@@ -95,131 +100,50 @@ export default function Contact() {
     });
   };
 
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const reveals = gsap.utils.toArray<HTMLElement>('.gsap-contact-reveal');
+        if (reveals.length > 0) {
+          gsap.from(reveals, {
+            y: 18,
+            opacity: 0,
+            duration: 0.7,
+            stagger: 0.1,
+            ease: 'power2.out',
+            clearProps: 'all',
+            scrollTrigger: {
+              trigger: '#contact-form',
+              start: 'top 86%',
+              once: true,
+            },
+          });
+        }
+      });
+    },
+    { scope: containerRef }
+  );
+
   return (
     <PageTransition>
+      <div ref={containerRef}>
       <SEO
         title="Contact & Studio Location Bangalore"
         description="Contact Prabhu and the Sushma Digital Studio team in RPC Layout, Vijaynagar, Bangalore. Schedule an in-person heirloom album consultation, verify event date availability, or request custom event production quotes."
         canonical="https://sushmadigitalstudio.com/contact"
       />
 
-      {/* 1. CINEMATIC HERO */}
-      <section className="relative h-[68vh] min-h-[460px] w-full overflow-hidden bg-[#142C45] flex items-end">
-        <img
-          src={assetUrl('/portfolio/0I0A3445.webp')}
-          alt="Grand wedding ceremony documented by Sushma Digital Studio"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-45"
-          fetchPriority="high"
-          decoding="sync"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(20,44,69,0.35) 0%, rgba(20,44,69,0.88) 100%)',
-          }}
-        />
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pb-12 sm:pb-16 pt-28">
-          <FadeIn>
-            <div className="mb-4 text-white/80">
-              <Breadcrumbs />
-            </div>
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-white font-normal leading-[1.1] max-w-3xl mb-4">
-              Every Story Begins With A Conversation.
-            </h1>
-            <p className="text-white/80 text-sm sm:text-base max-w-xl leading-relaxed mb-6">
-              Reach out to Prabhu and our Bangalore studio team to discuss your celebration dates and vision.
-            </p>
-            <a
-              href="#contact-form"
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] font-semibold text-white border-b border-white/40 pb-1.5 hover:border-white transition-colors"
-            >
-              Send an Enquiry <ArrowRight size={14} />
-            </a>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* 2. CONTACT + ENQUIRY SECTION */}
-      <section id="contact-form" className="py-14 sm:py-24 bg-[#FFFFFF] border-b border-[#E2E6EC]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* LEFT: Studio Introduction & Verified Contact Details */}
-            <FadeIn className="lg:col-span-5">
-              <span className="text-[#D92F26] text-xs uppercase tracking-[0.25em] font-semibold block mb-3">
-                Get In Touch
-              </span>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#142C45] font-normal leading-snug mb-5">
-                Visit Our Studio or Write to Us
-              </h2>
-              <p className="text-[#475569] text-base leading-relaxed mb-10">
-                We welcome couples and families to meet Prabhu in person at our Vijayanagar studio to view handcrafted archival albums and discuss coverage.
-              </p>
-
-              <div className="divide-y divide-[#E2E6EC] border-t border-b border-[#E2E6EC]">
-                <div className="py-5">
-                  <p className="text-xs uppercase tracking-[0.2em] text-[#64748B] mb-1">Studio Address</p>
-                  <p className="text-sm sm:text-base text-[#142C45]">
-                    RPC Layout, Vijayanagar, Bangalore, Karnataka
-                  </p>
-                </div>
-
-                <div className="py-5">
-                  <p className="text-xs uppercase tracking-[0.2em] text-[#64748B] mb-1">Email</p>
-                  <a
-                    href="mailto:sushmadigitalstudio@gmail.com"
-                    className="text-sm sm:text-base text-[#142C45] hover:text-[#D92F26] transition-colors"
-                  >
-                    sushmadigitalstudio@gmail.com
-                  </a>
-                </div>
-
-                <div className="py-5">
-                  <p className="text-xs uppercase tracking-[0.2em] text-[#64748B] mb-1">Direct WhatsApp</p>
-                  <a
-                    href={SOCIAL_LINKS.WHATSAPP}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm sm:text-base text-[#142C45] hover:text-[#D92F26] transition-colors"
-                  >
-                    Message on WhatsApp
-                  </a>
-                </div>
-
-                <div className="py-5">
-                  <p className="text-xs uppercase tracking-[0.2em] text-[#64748B] mb-2">Social</p>
-                  <div className="flex flex-wrap gap-6 text-xs uppercase tracking-[0.18em] font-semibold">
-                    <a
-                      href={SOCIAL_LINKS.INSTAGRAM}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#142C45] hover:text-[#D92F26] transition-colors"
-                    >
-                      Instagram
-                    </a>
-                    <a
-                      href={SOCIAL_LINKS.FACEBOOK}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#142C45] hover:text-[#D92F26] transition-colors"
-                    >
-                      Facebook
-                    </a>
-                    <a
-                      href={SOCIAL_LINKS.YOUTUBE}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#142C45] hover:text-[#D92F26] transition-colors"
-                    >
-                      YouTube
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </FadeIn>
-
-            {/* RIGHT: Clean Editorial Enquiry Form */}
-            <FadeIn delay={0.1} className="lg:col-span-7">
+      {/* 1. DARK BENTO CONTACT LAYOUT */}
+      <section id="contact-form" className="pt-24 sm:pt-28 pb-12 px-3 sm:px-4 bg-[#FFFFFF] text-[#142C45]">
+        <div className="w-full max-w-[1440px] mx-auto space-y-3 sm:space-y-4">
+          {/* Top Row: Form (Left) + 2x2 Social Photo Grid (Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch">
+            {/* Left Dark Form Card */}
+            <div className="gsap-contact-reveal lg:col-span-6 bg-[#FFFFFF] border border-[#142C45]/10 rounded-2xl p-6 sm:p-8 flex flex-col justify-center">
               {isSubmitted ? (
                 <div className="border-t-2 border-[#142C45] bg-[#F5F6F8] p-8 sm:p-10">
                   <div className="flex items-start gap-4">
@@ -248,14 +172,14 @@ export default function Contact() {
                         name="name"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-xs uppercase tracking-[0.18em] text-[#142C45] font-semibold">
-                              Full Name *
+                            <FormLabel className="text-xs uppercase tracking-[0.14em] text-[#142C45]/70 font-medium">
+                              Name
                             </FormLabel>
                             <FormControl>
                               <input
                                 {...field}
                                 placeholder="Your full name"
-                                className="w-full border-b border-[#E2E6EC] focus:border-[#142C45] bg-transparent py-3 text-sm text-[#142C45] placeholder-[#64748B]/60 focus:outline-none transition-colors"
+                                className="w-full rounded-lg border border-[#142C45]/10 bg-[#F8FAFC] focus:border-white/30 px-4 py-3 text-sm text-[#142C45] placeholder-[#FFFFFF]/35 focus:outline-none transition-colors"
                               />
                             </FormControl>
                             <FormMessage className="text-[#D92F26] text-xs" />
@@ -268,7 +192,7 @@ export default function Contact() {
                         name="email"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-xs uppercase tracking-[0.18em] text-[#142C45] font-semibold">
+                            <FormLabel className="text-xs uppercase tracking-[0.18em] text-[#142C45]/80 font-medium">
                               Email Address *
                             </FormLabel>
                             <FormControl>
@@ -276,7 +200,7 @@ export default function Contact() {
                                 {...field}
                                 type="email"
                                 placeholder="you@example.com"
-                                className="w-full border-b border-[#E2E6EC] focus:border-[#142C45] bg-transparent py-3 text-sm text-[#142C45] placeholder-[#64748B]/60 focus:outline-none transition-colors"
+                                className="w-full rounded-lg border border-[#142C45]/10 bg-[#F8FAFC] focus:border-white/30 px-4 py-3 text-sm text-[#142C45] placeholder-[#FFFFFF]/35 focus:outline-none transition-colors"
                               />
                             </FormControl>
                             <FormMessage className="text-[#D92F26] text-xs" />
@@ -291,7 +215,7 @@ export default function Contact() {
                         name="phone"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-xs uppercase tracking-[0.18em] text-[#142C45] font-semibold">
+                            <FormLabel className="text-xs uppercase tracking-[0.18em] text-[#142C45]/80 font-medium">
                               Phone Number *
                             </FormLabel>
                             <FormControl>
@@ -299,7 +223,7 @@ export default function Contact() {
                                 {...field}
                                 type="tel"
                                 placeholder="+91 98450 00000"
-                                className="w-full border-b border-[#E2E6EC] focus:border-[#142C45] bg-transparent py-3 text-sm text-[#142C45] placeholder-[#64748B]/60 focus:outline-none transition-colors"
+                                className="w-full rounded-lg border border-[#142C45]/10 bg-[#F8FAFC] focus:border-white/30 px-4 py-3 text-sm text-[#142C45] placeholder-[#FFFFFF]/35 focus:outline-none transition-colors"
                               />
                             </FormControl>
                             <FormMessage className="text-[#D92F26] text-xs" />
@@ -312,13 +236,13 @@ export default function Contact() {
                         name="service"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-xs uppercase tracking-[0.18em] text-[#142C45] font-semibold">
+                            <FormLabel className="text-xs uppercase tracking-[0.18em] text-[#142C45]/80 font-medium">
                               Photography Service *
                             </FormLabel>
                             <FormControl>
                               <select
                                 {...field}
-                                className="w-full border-b border-[#E2E6EC] focus:border-[#142C45] bg-transparent py-3 text-sm text-[#142C45] focus:outline-none transition-colors"
+                                className="w-full rounded-lg border border-[#142C45]/10 bg-[#F8FAFC] focus:border-white/30 px-4 py-3 text-sm text-[#142C45] focus:outline-none transition-colors"
                               >
                                 <option value="">Select a service</option>
                                 {SERVICES.map((svc) => (
@@ -340,14 +264,14 @@ export default function Contact() {
                         name="eventDate"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-xs uppercase tracking-[0.18em] text-[#142C45] font-semibold">
+                            <FormLabel className="text-xs uppercase tracking-[0.18em] text-[#142C45]/80 font-medium">
                               Event Date
                             </FormLabel>
                             <FormControl>
                               <input
                                 {...field}
                                 type="date"
-                                className="w-full border-b border-[#E2E6EC] focus:border-[#142C45] bg-transparent py-3 text-sm text-[#142C45] focus:outline-none transition-colors"
+                                className="w-full rounded-lg border border-[#142C45]/10 bg-[#F8FAFC] focus:border-white/30 px-4 py-3 text-sm text-[#142C45] focus:outline-none transition-colors"
                               />
                             </FormControl>
                           </FormItem>
@@ -359,14 +283,14 @@ export default function Contact() {
                         name="location"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-xs uppercase tracking-[0.18em] text-[#142C45] font-semibold">
+                            <FormLabel className="text-xs uppercase tracking-[0.18em] text-[#142C45]/80 font-medium">
                               Event Location
                             </FormLabel>
                             <FormControl>
                               <input
                                 {...field}
                                 placeholder="e.g. Bangalore / Mysore"
-                                className="w-full border-b border-[#E2E6EC] focus:border-[#142C45] bg-transparent py-3 text-sm text-[#142C45] placeholder-[#64748B]/60 focus:outline-none transition-colors"
+                                className="w-full rounded-lg border border-[#142C45]/10 bg-[#F8FAFC] focus:border-white/30 px-4 py-3 text-sm text-[#142C45] placeholder-[#FFFFFF]/35 focus:outline-none transition-colors"
                               />
                             </FormControl>
                           </FormItem>
@@ -379,7 +303,7 @@ export default function Contact() {
                       name="message"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-xs uppercase tracking-[0.18em] text-[#142C45] font-semibold">
+                          <FormLabel className="text-xs uppercase tracking-[0.18em] text-[#142C45]/80 font-medium">
                             Message *
                           </FormLabel>
                           <FormControl>
@@ -387,7 +311,7 @@ export default function Contact() {
                               {...field}
                               rows={4}
                               placeholder="Tell us about your celebration, timings, or requirements..."
-                              className="w-full border-b border-[#E2E6EC] focus:border-[#142C45] bg-transparent py-3 text-sm text-[#142C45] placeholder-[#64748B]/60 focus:outline-none transition-colors resize-none"
+                              className="w-full rounded-lg border border-[#142C45]/10 bg-[#F8FAFC] focus:border-white/30 px-4 py-3 text-sm text-[#142C45] placeholder-[#FFFFFF]/35 focus:outline-none transition-colors resize-none"
                             />
                           </FormControl>
                           <FormMessage className="text-[#D92F26] text-xs" />
@@ -409,7 +333,7 @@ export default function Contact() {
                                 href={whatsappUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 bg-[#142C45] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-white hover:bg-[#D92F26] transition-colors"
+                                className="inline-flex items-center gap-2 bg-[#FFFFFF] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-white hover:bg-[#D92F26] transition-colors"
                               >
                                 <MessageCircle size={14} /> Send Enquiry via WhatsApp
                               </a>
@@ -422,42 +346,84 @@ export default function Contact() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="inline-flex items-center justify-center gap-3 bg-[#D92F26] hover:bg-[#c02820] text-white text-xs uppercase tracking-[0.18em] font-semibold px-8 py-4 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="w-full inline-flex items-center justify-center gap-3 bg-[#258FEA] hover:bg-[#D92F26] text-[#142C45] text-xs uppercase tracking-[0.18em] font-semibold px-8 py-4 rounded-lg transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                     >
-                      {isSubmitting ? 'Sending Enquiry...' : 'Submit Enquiry'}
-                      {!isSubmitting && <ArrowRight size={15} />}
+                      {isSubmitting ? 'Sending...' : 'Submit'}
                     </button>
                   </form>
                 </Form>
               )}
-            </FadeIn>
+            </div>
+
+            {/* Right Social & Studio Photo Grid (YouTube removed, Portfolio extended full-width) */}
+            <div className="gsap-contact-reveal lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
+              {[
+                { label: 'Instagram', href: 'https://www.instagram.com/sushmadigitalstudio/', img: '/portfolio/0I0A3419.webp', span: '' },
+                { label: 'Facebook', href: 'https://www.facebook.com/sushmadigitalstudio/', img: '/portfolio/0I0A4123.webp', span: '' },
+                { label: 'Portfolio', href: '/portfolio', img: '/portfolio/0I0A3445.webp', span: 'col-span-2' },
+              ].map((tile) => (
+                <a
+                  key={tile.label}
+                  href={tile.href}
+                  target={tile.href.startsWith('http') ? '_blank' : undefined}
+                  rel={tile.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  className={`group relative rounded-xl overflow-hidden border border-[#142C45]/10 bg-[#FFFFFF] min-h-[160px] sm:min-h-[200px] flex items-center justify-center ${tile.span}`}
+                >
+                  <img
+                    src={assetUrl(tile.img)}
+                    alt={tile.label}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-[#142C45]/15 group-hover:bg-transparent transition-colors" />
+                  <span className="relative z-10 w-10 h-10 rounded-full border border-white/35 bg-[#FFFFFF]/60 backdrop-blur-sm flex items-center justify-center text-[#142C45] text-[10px] uppercase tracking-wider font-semibold">
+                    {tile.label.slice(0, 2)}
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Bottom Row: Map (Left) + Get In Touch Card (Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch">
+            <div className="gsap-contact-reveal lg:col-span-6 rounded-2xl overflow-hidden border border-[#142C45]/10 bg-[#FFFFFF] min-h-[280px]">
+              <iframe
+                title="Sushma Digital Studio Location"
+                src="https://www.google.com/maps?q=RPC+Layout,+Vijayanagar,+Bangalore,+Karnataka&output=embed"
+                className="w-full h-full min-h-[280px] border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+
+            <div className="gsap-contact-reveal lg:col-span-6 bg-[#FFFFFF] border border-[#142C45]/10 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <h2 className="font-serif text-2xl sm:text-3xl font-extrabold uppercase tracking-[-0.02em] text-[#142C45] mb-6">
+                  Get In Touch
+                </h2>
+                <div className="space-y-4 text-sm text-[#142C45]/75">
+                  <p>RPC Layout, Vijayanagar, Bangalore, Karnataka 560040</p>
+                  <p>
+                    <a href="mailto:sushmadigitalstudio@gmail.com" className="hover:text-[#142C45] transition-colors">
+                      sushmadigitalstudio@gmail.com
+                    </a>
+                  </p>
+                  <p>
+                    <a href="tel:+919845034567" className="hover:text-[#142C45] transition-colors">
+                      +91 98450 34567
+                    </a>
+                  </p>
+                </div>
+              </div>
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#D92F26] font-semibold mt-8 pt-6 border-t border-[#142C45]/10">
+                Mon &ndash; Sun &bull; 10:00 AM &ndash; 8:30 PM
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 3. CLOSING SECTION */}
-      <section className="relative py-24 sm:py-32 bg-[#142C45] text-white overflow-hidden">
-        <img
-          src={assetUrl('/portfolio/KRJ05992.webp')}
-          alt="Pre-wedding couple portrait by Sushma Digital Studio"
-          className="absolute inset-0 w-full h-full object-cover opacity-30"
-          loading="lazy"
-          decoding="async"
-        />
-        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-          <FadeIn>
-            <h2 className="font-serif text-3xl sm:text-5xl text-white font-normal leading-[1.15] mb-6">
-              We&rsquo;d Love To Tell Your Story.
-            </h2>
-            <Link
-              href="/book"
-              className="inline-flex items-center gap-3 bg-[#D92F26] hover:bg-[#c02820] text-white text-xs uppercase tracking-[0.18em] font-semibold px-8 py-4 transition-colors"
-            >
-              Reserve Your Date <ArrowRight size={15} />
-            </Link>
-          </FadeIn>
-        </div>
-      </section>
+      </div>
     </PageTransition>
   );
 }

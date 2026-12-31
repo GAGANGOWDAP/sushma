@@ -82,7 +82,7 @@ export default function BlogPostDetail() {
       />
 
       {/* Article Header & Breadcrumbs */}
-      <section className="pt-32 sm:pt-40 pb-10 bg-[#FFFFFF] border-b border-[#E2E6EC]">
+      <section className="pt-32 sm:pt-40 pb-10 bg-[#FFFFFF] text-[#142C45] border-b border-[#142C45]/10">
         <div className="container mx-auto px-4 sm:px-6 md:px-12 max-w-4xl">
           <FadeIn>
             {/* Breadcrumb Navigation */}
@@ -91,7 +91,7 @@ export default function BlogPostDetail() {
                 { label: 'Journal', href: '/blog' },
                 { label: post.title },
               ]}
-              className="mb-6"
+              className="mb-6 text-[#142C45]/70"
             />
 
             {/* Category & Metadata */}
@@ -99,10 +99,10 @@ export default function BlogPostDetail() {
               <span className="text-[#D92F26] font-semibold">
                 {post.category}
               </span>
-              <span className="text-[#64748B]">&bull;</span>
-              <span className="text-[#64748B]">{post.date}</span>
-              <span className="text-[#64748B]">&bull;</span>
-              <span className="text-[#64748B]">{post.readTime}</span>
+              <span className="text-[#142C45]/45">&bull;</span>
+              <span className="text-[#142C45]/60">{post.date}</span>
+              <span className="text-[#142C45]/45">&bull;</span>
+              <span className="text-[#142C45]/60">{post.readTime}</span>
             </div>
 
             {/* Main Article Title */}
@@ -111,15 +111,15 @@ export default function BlogPostDetail() {
             </h1>
 
             {/* Excerpt / Lead Paragraph */}
-            <p className="text-[#475569] text-base sm:text-lg leading-relaxed mb-8 font-normal">
+            <p className="text-[#142C45]/75 text-base sm:text-lg leading-relaxed mb-8 font-normal">
               {post.excerpt}
             </p>
 
             {/* Author Byline & Share */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-5 border-t border-[#E2E6EC]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-5 border-t border-[#142C45]/10">
               <div>
                 <p className="text-sm font-semibold text-[#142C45]">{post.author?.name || 'Prabhu'}</p>
-                <p className="text-xs text-[#64748B]">{post.author?.role || 'Founder, Sushma Digital Studio'}</p>
+                <p className="text-xs text-[#142C45]/60">{post.author?.role || 'Founder, Sushma Digital Studio'}</p>
               </div>
               <button
                 onClick={handleShare}
@@ -204,7 +204,7 @@ export default function BlogPostDetail() {
 
             {/* Author Profile Box */}
             <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-[#F5F6F8] border border-[#E2E6EC] flex flex-col sm:flex-row items-center sm:items-start gap-5">
-              <div className="w-16 h-16 rounded-2xl bg-[#142C45] text-white flex items-center justify-center font-serif font-bold text-2xl shadow-md shrink-0">
+              <div className="w-16 h-16 rounded-2xl bg-[#FFFFFF] text-white flex items-center justify-center font-serif font-bold text-2xl shadow-md shrink-0">
                 P
               </div>
               <div className="text-center sm:text-left">
@@ -324,7 +324,7 @@ export default function BlogPostDetail() {
       </section>
 
       {/* Book Session CTA Strip */}
-      <section className="py-14 bg-[#142C45] text-white text-center relative overflow-hidden">
+      <section className="py-14 bg-[#FFFFFF] text-white text-center relative overflow-hidden">
         <div className="container mx-auto px-6 max-w-3xl relative z-10">
           <FadeIn>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-3">

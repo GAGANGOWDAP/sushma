@@ -14,7 +14,7 @@ const DEFAULT_DESCRIPTION =
   'Sushma Digital Studio 21+ years of premier wedding photography, candid storytelling, 4K aerial drones, multi-camera live broadcast streaming, and LED wall productions in Bangalore led by State Honor Karnataka Chayarathna awardee Prabhu.';
 
 const SITE_URL = 'https://gagangowdap.github.io/sushma';
-const DEFAULT_IMAGE = `${SITE_URL}/founder-portrait.jpg`;
+const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 export const SEO = ({
   title,

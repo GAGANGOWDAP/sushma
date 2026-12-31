@@ -11,6 +11,7 @@ import { CheckCircle2, Calendar, MapPin, Mail, ArrowRight, AlertCircle, MessageC
 import { Link } from 'wouter';
 import { FAQSection } from '@/components/common/FAQSection';
 import { bookingService } from '@/services/bookingService';
+import { assetUrl } from '@/lib/utils';
 
 const SERVICES_LIST = [
   'Pre-Wedding Photography & Videography',
@@ -122,94 +123,24 @@ export default function Book() {
         description="Reserve your wedding or event date with Sushma Digital Studio Bangalore. Submit our streamlined booking reservation form for weddings, pre-weddings, live streaming, LED walls, and commercial cinematography."
         canonical="https://sushmadigitalstudio.com/book"
       />
-      {/* Header */}
-      <section className="pt-36 sm:pt-40 pb-16 hero-triangular-pattern border-b border-[#E2E6EC] text-center relative overflow-hidden">
-        <div className="container mx-auto px-6 max-w-3xl relative z-10">
-          <FadeIn>
-            <div className="flex justify-center mb-4">
-              <Breadcrumbs />
-            </div>
-            <span className="text-[#D92F26] text-xs uppercase tracking-[0.25em] font-semibold mb-3 block">Sushma Digital Studio &bull; Bangalore</span>
-            <h1 className="text-4xl sm:text-6xl font-serif text-[#142C45] mb-4">
-              Book a Photography Session in Bangalore
-            </h1>
-            <p className="text-[#475569] text-sm sm:text-base leading-relaxed">
-              21+ years of photography &amp; live video mixing expertise. Reserve your event date by completing the form below.
-            </p>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* Main Booking Section */}
-      <section className="py-20 bg-[#FFFFFF]">
-        <div className="container mx-auto px-4 sm:px-6 md:px-12 max-w-5xl">
-          <h2 className="sr-only">Session Reservation &amp; Event Details</h2>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
-            
-            {/* Left Info Panel */}
-            <FadeIn delay={0.1} className="lg:col-span-1">
-              <div className="bg-[#F5F6F8] border border-[#E2E6EC] rounded-xl p-8 h-full flex flex-col justify-between shadow-xs">
-                <div>
-                  <h3 className="font-serif text-2xl text-[#142C45] mb-6">Studio Info</h3>
-                  <div className="space-y-6">
-                    <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-lg bg-white border border-[#E2E6EC] flex items-center justify-center shrink-0 text-[#D92F26]">
-                        <MapPin size={18} />
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-[#142C45] text-sm mb-1">Studio Address</h4>
-                        <p className="text-[#475569] text-xs leading-relaxed">
-                          No 540. 8th main, 4th cross,<br />
-                          R.P.C layout, Vijaynagar 2nd stage,<br />
-                          Bangalore - 560040
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-lg bg-white border border-[#E2E6EC] flex items-center justify-center shrink-0 text-[#258FEA]">
-                        <Mail size={18} />
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-[#142C45] text-sm mb-1">Email Inquiry</h4>
-                        <a href="mailto:sushmadigistudio1989@gmail.com" className="text-[#475569] text-xs hover:text-[#258FEA] transition-colors">
-                          sushmadigistudio1989@gmail.com
-                        </a>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-lg bg-white border border-[#E2E6EC] flex items-center justify-center shrink-0 text-[#258FEA]">
-                        <Calendar size={18} />
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-[#142C45] text-sm mb-1">Lead Photographer</h4>
-                        <p className="text-[#475569] text-xs">
-                          Prabhu (Karnataka Chayarathna Awardee)
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-6 border-t border-[#E2E6EC] mt-8">
-                  <span className="text-[#258FEA] text-[10px] font-bold uppercase tracking-widest block mb-1">Instant Response</span>
-                  <p className="text-[#475569] text-xs">We typically respond within 2 to 4 hours on business days.</p>
-                </div>
-              </div>
-            </FadeIn>
-
-            {/* Right Booking Form */}
-            <FadeIn delay={0.2} className="lg:col-span-2">
-              <div className="bg-white border border-[#E2E6EC] rounded-xl p-8 sm:p-10 shadow-sm">
+      {/* Dark Bento Booking Layout */}
+      <section className="pt-24 sm:pt-28 pb-12 px-3 sm:px-4 bg-[#FFFFFF] text-[#142C45]">
+        <div className="w-full max-w-[1440px] mx-auto space-y-3 sm:space-y-4">
+          {/* Top Row: Booking Form (Left) + 2x2 Social Photo Grid (Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch">
+            {/* Left Dark Booking Form Card */}
+            <div className="lg:col-span-6 bg-[#FFFFFF] border border-[#142C45]/10 rounded-2xl p-6 sm:p-8 flex flex-col justify-center">
+              <h1 className="font-serif text-2xl sm:text-3xl font-extrabold uppercase tracking-[-0.02em] text-[#142C45] mb-6">
+                Book a Session
+              </h1>
                 <Form {...form}>
-                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                     
                     {/* Personal Details */}
                     <div className="space-y-5">
-                      <h3 className="font-serif text-xl text-[#142C45] border-b border-[#E2E6EC] pb-3 flex items-center justify-between">
+                      <h3 className="font-sans text-xs uppercase tracking-[0.18em] text-[#142C45]/60 border-b border-[#142C45]/10 pb-3 flex items-center justify-between">
                         1. Personal Details
-                        <span className="text-[#258FEA] text-xs font-mono font-normal">Step 1 of 2</span>
+                        <span className="text-[#D92F26] text-[11px] font-mono font-normal">Step 1 of 2</span>
                       </h3>
                       
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -323,7 +254,7 @@ export default function Book() {
                                 href={whatsappFallbackUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 rounded-md bg-[#142C45] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#D92F26] transition-colors"
+                                className="inline-flex items-center gap-2 rounded-md bg-[#FFFFFF] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#D92F26] transition-colors"
                               >
                                 <MessageCircle size={15} /> Send Enquiry via WhatsApp
                               </a>
@@ -336,15 +267,75 @@ export default function Book() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="btn-primary w-full text-center py-4 text-sm disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="w-full inline-flex items-center justify-center gap-3 bg-[#258FEA] hover:bg-[#D92F26] text-[#142C45] text-xs uppercase tracking-[0.18em] font-semibold px-8 py-4 rounded-lg transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                       data-testid="submit-booking"
                     >
-                      {isSubmitting ? 'Sending Enquiry...' : 'Submit Booking Enquiry'} {!isSubmitting && <ArrowRight size={16} />}
+                      {isSubmitting ? 'Sending Enquiry...' : 'Submit'}
                     </button>
                   </form>
                 </Form>
+            </div>
+
+            {/* Right Social & Studio Photo Grid (YouTube removed, Portfolio extended full-width) */}
+            <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
+              {[
+                { label: 'Instagram', href: 'https://www.instagram.com/sushmadigitalstudio/', img: '/portfolio/0I0A3419.webp', span: '' },
+                { label: 'Facebook', href: 'https://www.facebook.com/sushmadigitalstudio/', img: '/portfolio/0I0A4123.webp', span: '' },
+                { label: 'Portfolio', href: '/portfolio', img: '/portfolio/0I0A3445.webp', span: 'col-span-2' },
+              ].map((tile) => (
+                <a
+                  key={tile.label}
+                  href={tile.href}
+                  target={tile.href.startsWith('http') ? '_blank' : undefined}
+                  rel={tile.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  className={`group relative rounded-xl overflow-hidden border border-[#142C45]/10 bg-[#FFFFFF] min-h-[160px] sm:min-h-[200px] flex items-center justify-center ${tile.span}`}
+                >
+                  <img
+                    src={assetUrl(tile.img)}
+                    alt={tile.label}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-[#142C45]/15 group-hover:bg-transparent transition-colors" />
+                  <span className="relative z-10 w-10 h-10 rounded-full border border-white/35 bg-[#FFFFFF]/60 backdrop-blur-sm flex items-center justify-center text-[#142C45] text-[10px] uppercase tracking-wider font-semibold">
+                    {tile.label.slice(0, 2)}
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Bottom Row: Map (Left) + Get In Touch Card (Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-stretch">
+            <div className="lg:col-span-6 rounded-2xl overflow-hidden border border-[#142C45]/10 bg-[#FFFFFF] min-h-[280px]">
+              <iframe
+                title="Sushma Digital Studio Location"
+                src="https://www.google.com/maps?q=No+540,+8th+Main,+4th+Cross,+RPC+Layout,+Vijayanagar,+Bangalore+560040&output=embed"
+                className="w-full h-full min-h-[280px] border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+
+            <div className="lg:col-span-6 bg-[#FFFFFF] border border-[#142C45]/10 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <h2 className="font-serif text-2xl sm:text-3xl font-extrabold uppercase tracking-[-0.02em] text-[#142C45] mb-6">
+                  Get In Touch
+                </h2>
+                <div className="space-y-4 text-sm text-[#142C45]/75">
+                  <p>No 540, 8th Main, 4th Cross, R.P.C Layout, Vijayanagar 2nd Stage, Bangalore - 560040</p>
+                  <p>
+                    <a href="mailto:sushmadigistudio1989@gmail.com" className="hover:text-[#142C45] transition-colors">
+                      sushmadigistudio1989@gmail.com
+                    </a>
+                  </p>
+                  <p>Prabhu (Karnataka Chayarathna Awardee)</p>
+                </div>
               </div>
-            </FadeIn>
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#142C45]/45 mt-8 pt-6 border-t border-[#142C45]/10">
+                Instant Response &bull; 2 to 4 Hours on Business Days
+              </p>
+            </div>
           </div>
         </div>
       </section>

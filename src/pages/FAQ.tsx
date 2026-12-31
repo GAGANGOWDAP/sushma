@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import { Link } from 'wouter';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { SEO } from '@/components/common/SEO';
-import { Breadcrumbs } from '@/components/common/Breadcrumbs';
-import { PageTransition, FadeIn } from '@/components/ui/motion';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { PageTransition } from '@/components/ui/motion';
+import { assetUrl } from '@/lib/utils';
 
-const categories = ['All', 'Booking & Reservations', 'Style & Equipment', 'Albums & Delivery'];
+const categories = ['Booking & Reservations', 'Style & Equipment', 'Albums & Delivery'];
 
 const faqs = [
   {
@@ -55,10 +54,10 @@ const faqs = [
 ];
 
 export default function FAQ() {
-  const [filter, setFilter] = useState('All');
+  const [filter, setFilter] = useState('Booking & Reservations');
+  const [openQuestion, setOpenQuestion] = useState<string | null>(null);
 
   const filteredSections = faqs.filter((section) => {
-    if (filter === 'All') return true;
     if (filter === 'Style & Equipment') return section.category.includes('Style');
     return section.category === filter;
   });
@@ -90,86 +89,110 @@ export default function FAQ() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      {/* Editorial Header */}
-      <section className="pt-32 sm:pt-40 pb-12 sm:pb-16 bg-[#FFFFFF] border-b border-[#E2E6EC]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <FadeIn>
-            <Breadcrumbs />
-            <span className="text-[#D92F26] text-xs uppercase tracking-[0.25em] font-semibold block mt-6 mb-3">
-              Studio Guide
-            </span>
-            <h1 className="font-serif text-4xl sm:text-6xl text-[#142C45] font-normal leading-[1.1] max-w-4xl mb-5">
-              Frequently Asked Questions
-            </h1>
-            <p className="text-[#475569] text-base sm:text-lg max-w-2xl leading-relaxed">
-              Everything you need to know about reserving dates, our photographic approach, and heirloom album delivery.
-            </p>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* 12-Column Editorial Index + Accordion */}
-      <section className="py-14 sm:py-24 bg-[#FFFFFF] border-b border-[#E2E6EC]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          <aside className="lg:col-span-4">
-            <div className="lg:sticky lg:top-28 space-y-6">
-              <p className="text-xs uppercase tracking-[0.2em] text-[#64748B] font-semibold">
-                Topics
+      <section className="pt-[88px] md:pt-4 p-3 sm:p-4 bg-[#FFFFFF] text-[#142C45] border-b border-[#142C45]/10">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-start">
+          {/* Left Sticky Photographic Panel */}
+          <div className="lg:col-span-5 lg:sticky lg:top-4 lg:h-[calc(100vh-2rem)] relative rounded-2xl overflow-hidden bg-[#142C45] border border-[#142C45]/10 flex flex-col justify-end min-h-[54vh]">
+            <img
+              src={assetUrl('/faq-hero.jpg')}
+              alt="Sushma Digital Studio FAQ & Studio Guide"
+              className="absolute inset-0 w-full h-full object-cover object-[center_25%]"
+              fetchPriority="high"
+              decoding="sync"
+            />
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(20,44,69,0.22) 0%, rgba(20,44,69,0.12) 45%, rgba(20,44,69,0.84) 100%)',
+              }}
+            />
+            <div className="relative z-10 p-6 sm:p-8">
+              <h1 className="font-serif heading-grunge text-[clamp(3rem,6.5vw,5rem)] text-white font-extrabold uppercase leading-[0.88] tracking-[-0.03em]">
+                FAQ
+              </h1>
+              <p className="text-[11px] uppercase tracking-[0.2em] text-white/80 mt-2">
+                Studio Guide &bull; Bangalore
               </p>
-              <div className="flex flex-wrap lg:flex-col gap-3">
-                {categories.map((cat) => {
-                  const isActive = filter === cat;
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => setFilter(cat)}
-                      className={`text-left text-sm py-1.5 border-l-2 pl-4 transition-colors ${
-                        isActive
-                          ? 'border-[#D92F26] text-[#142C45] font-semibold'
-                          : 'border-[#E2E6EC] text-[#64748B] hover:text-[#142C45]'
-                      }`}
-                    >
-                      {cat}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="pt-6 border-t border-[#E2E6EC]">
-                <p className="text-sm text-[#475569] mb-4">
-                  Have a specific question about your celebration?
-                </p>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#D92F26] hover:text-[#142C45] transition-colors"
-                >
-                  Contact Studio <ArrowRight size={14} />
-                </Link>
-              </div>
             </div>
-          </aside>
+          </div>
 
-          <div className="lg:col-span-8 space-y-12">
-            {filteredSections.map((section) => (
-              <div key={section.category}>
-                <h2 className="font-serif text-2xl sm:text-3xl text-[#142C45] font-normal pb-4 border-b border-[#E2E6EC] mb-4">
-                  {section.category}
-                </h2>
-                <Accordion type="single" collapsible className="w-full divide-y divide-[#E2E6EC]">
-                  {section.items.map((item, idx) => (
-                    <AccordionItem key={item.q} value={`${section.category}-${idx}`} className="border-none py-2">
-                      <AccordionTrigger className="text-left font-serif text-lg text-[#142C45] hover:text-[#D92F26] hover:no-underline py-4">
-                        {item.q}
-                      </AccordionTrigger>
-                      <AccordionContent className="text-[#475569] text-sm sm:text-base leading-relaxed pb-5">
-                        {item.a}
-                      </AccordionContent>
-                    </AccordionItem>
-                  ))}
-                </Accordion>
-              </div>
-            ))}
+          {/* Right Independently Scrolling Editorial FAQ Directory */}
+          <div className="lg:col-span-7 bg-[#FFFFFF] border border-[#142C45]/10 rounded-2xl p-5 sm:p-10 md:p-12">
+            {/* Category Filter Pills */}
+            <nav aria-label="FAQ categories" className="flex flex-nowrap sm:flex-wrap overflow-x-auto justify-start gap-2 sm:gap-2.5 pb-4 sm:pb-8 mb-5 sm:mb-8 border-b border-[#142C45]/10">
+              {categories.map((cat) => {
+                const isActive = filter === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setFilter(cat)}
+                    className={`min-h-[44px] shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-md border text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.16em] font-medium transition-colors cursor-pointer ${
+                      isActive
+                        ? 'bg-[#D92F26] text-white border-[#D92F26]'
+                        : 'bg-[#142C45]/[0.03] text-[#142C45]/75 border-[#142C45]/15 hover:text-[#142C45] hover:border-[#142C45]/30'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </nav>
+
+            {/* Dotted-Rule Editorial FAQ Sections */}
+            <div className="space-y-12">
+              {filteredSections.map((section) => (
+                <div key={section.category}>
+                  <h2 className="font-serif text-xl sm:text-2xl font-extrabold uppercase tracking-[-0.01em] text-[#142C45] mb-6">
+                    {section.category}
+                  </h2>
+                  <div className="space-y-5">
+                    {section.items.map((item) => {
+                      const isOpen = openQuestion === item.q;
+                      return (
+                        <article key={item.q} className="group">
+                          <button
+                            type="button"
+                            onClick={() => setOpenQuestion(isOpen ? null : item.q)}
+                            aria-expanded={isOpen}
+                            className="w-full min-h-[44px] text-left flex items-center gap-3 sm:gap-4 py-2.5 cursor-pointer"
+                          >
+                            <h3 className="font-sans text-sm sm:text-base font-medium uppercase tracking-[0.05em] sm:tracking-[0.06em] text-[#142C45] group-hover:text-[#D92F26] transition-colors flex-1 sm:flex-none sm:max-w-[75%]">
+                              {item.q}
+                            </h3>
+                            <span className="hidden sm:block flex-1 border-b border-dotted border-[#142C45]/25" />
+                            <ChevronDown
+                              size={16}
+                              className={`text-[#142C45]/60 group-hover:text-[#D92F26] shrink-0 transition-transform duration-300 ${
+                                isOpen ? 'rotate-180 text-[#D92F26]' : ''
+                              }`}
+                            />
+                          </button>
+                          {isOpen && (
+                            <p className="text-[#142C45]/70 text-xs sm:text-sm leading-relaxed max-w-2xl pt-2 pb-3">
+                              {item.a}
+                            </p>
+                          )}
+                        </article>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-12 pt-8 border-t border-[#142C45]/10 flex flex-wrap items-center justify-between gap-4">
+              <p className="text-xs uppercase tracking-[0.16em] text-[#142C45]/60">
+                Still have questions about your celebration?
+              </p>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 bg-[#D92F26] hover:bg-[#c02820] text-white text-[11px] uppercase tracking-[0.18em] font-semibold px-6 py-3 rounded-md transition-colors"
+              >
+                Contact Us <ArrowRight size={14} />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

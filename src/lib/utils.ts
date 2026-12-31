@@ -20,3 +20,12 @@ export function assetUrl(path: string): string {
     : `${import.meta.env.BASE_URL}/`;
   return `${base}${cleanPath}`;
 }
+
+/**
+ * Generates a responsive srcSet for /portfolio/*.webp images using the 640w and full-size variants.
+ */
+export function portfolioSrcSet(path: string): string {
+  const full = assetUrl(path);
+  const w640 = assetUrl(path.replace(/\.webp$/i, '-640w.webp'));
+  return `${w640} 640w, ${full} 1280w`;
+}

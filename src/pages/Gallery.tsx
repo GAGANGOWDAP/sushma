@@ -1,11 +1,16 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 import { SEO } from '@/components/common/SEO';
 import { Breadcrumbs } from '@/components/common/Breadcrumbs';
-import { PageTransition, FadeIn } from '@/components/ui/motion';
+import { PageTransition } from '@/components/ui/motion';
 import { FAQSection } from '@/components/common/FAQSection';
-import { assetUrl } from '@/lib/utils';
+import { assetUrl, portfolioSrcSet } from '@/lib/utils';
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const GALLERY_IMAGES = [
   { id: 1, aspect: 'aspect-[3/4]', span: 'md:col-span-5', src: '/portfolio/0I0A3419.webp', title: 'Royal Wedding Moments' },
@@ -25,6 +30,83 @@ const GALLERY_IMAGES = [
 export default function Gallery() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('.gsap-gallery-hero-stagger', {
+          y: 14,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: 'power2.out',
+          clearProps: 'all',
+        });
+
+        gsap.utils.toArray<HTMLElement>('.gsap-gallery-item').forEach((el) => {
+          gsap.fromTo(
+            el,
+            { y: 22, opacity: 0, clipPath: 'inset(6% 0% 6% 0%)' },
+            {
+              y: 0,
+              opacity: 1,
+              clipPath: 'inset(0% 0% 0% 0%)',
+              duration: 0.8,
+              ease: 'power3.out',
+              clearProps: 'all',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 86%',
+                once: true,
+              },
+            }
+          );
+
+          const img = el.querySelector('img');
+          if (img) {
+            gsap.fromTo(
+              img,
+              { scale: 1.04 },
+              {
+                scale: 1,
+                duration: 0.9,
+                ease: 'power2.out',
+                clearProps: 'transform',
+                scrollTrigger: {
+                  trigger: el,
+                  start: 'top 86%',
+                  once: true,
+                },
+              }
+            );
+          }
+        });
+      });
+
+      mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+        gsap.utils.toArray<HTMLElement>('.gsap-gallery-parallax').forEach((img) => {
+          gsap.fromTo(
+            img,
+            { yPercent: -2.5 },
+            {
+              yPercent: 2.5,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: img,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: true,
+              },
+            }
+          );
+        });
+      });
+    },
+    { scope: containerRef }
+  );
 
   const handleClose = useCallback(() => setSelectedIndex(null), []);
   const handleNext = useCallback(() => {
@@ -68,6 +150,7 @@ export default function Gallery() {
 
   return (
     <PageTransition>
+      <div ref={containerRef}>
       <SEO
         title="Visual Gallery & Moments"
         description="Browse the high-resolution photo gallery of Sushma Digital Studio showcasing 21+ years of authentic wedding celebrations, cultural rituals, bridal portraits, and prestige ceremonies in Bangalore by Prabhu."
@@ -75,47 +158,51 @@ export default function Gallery() {
       />
 
       {/* Editorial Archive Header */}
-      <section className="pt-28 sm:pt-36 pb-10 sm:pb-14 bg-[#FFFFFF] border-b border-[#E2E6EC]">
+      <section className="pt-28 sm:pt-36 pb-10 sm:pb-14 bg-[#FFFFFF] text-[#142C45] border-b border-[#142C45]/10">
         <div className="w-full max-w-[1320px] mx-auto px-5 sm:px-8 md:px-10">
-          <FadeIn>
+          <div className="gsap-gallery-hero-stagger text-[#142C45]/70">
             <Breadcrumbs />
-            <span className="text-[#D92F26] text-xs uppercase tracking-[0.25em] font-semibold block mt-6 mb-3">
-              Visual Archive
-            </span>
-            <h1 className="font-serif text-4xl sm:text-6xl text-[#142C45] font-normal leading-[1.1] max-w-3xl mb-4">
-              Visual Showcase &amp; Photography Gallery
-            </h1>
-            <p className="text-[#475569] text-sm sm:text-base max-w-xl leading-relaxed">
-              An archive of captured emotion, sacred tradition, and cinematic light by Sushma Digital Studio.
-            </p>
-          </FadeIn>
+          </div>
+          <span className="gsap-gallery-hero-stagger text-[#D92F26] text-xs uppercase tracking-[0.25em] font-semibold block mt-6 mb-3">
+            Visual Archive
+          </span>
+          <h1 className="gsap-gallery-hero-stagger font-serif text-4xl sm:text-6xl text-[#142C45] font-normal leading-[1.1] max-w-3xl mb-4">
+            Visual Showcase &amp; Photography Gallery
+          </h1>
+          <p className="gsap-gallery-hero-stagger text-[#142C45]/70 text-sm sm:text-base max-w-xl leading-relaxed">
+            An archive of captured emotion, sacred tradition, and cinematic light by Sushma Digital Studio.
+          </p>
         </div>
       </section>
 
       {/* Varied-Proportion Photographic Archive */}
-      <section className="py-10 sm:py-16 bg-[#FFFFFF]">
+      <section className="py-12 sm:py-16 bg-[#F8FAFC] text-[#142C45]">
         <div className="w-full max-w-[1320px] mx-auto px-5 sm:px-8 md:px-10">
           <h2 className="sr-only">High-Resolution Wedding &amp; Ritual Photographs</h2>
           <div className="grid grid-cols-1 md:grid-cols-12 gap-y-10 md:gap-x-7 lg:gap-x-8 items-end">
             {GALLERY_IMAGES.map((img, i) => (
-              <div key={img.id} className={img.span}>
+              <div key={img.id} className={`gsap-gallery-item ${img.span}`}>
                 <button
                   type="button"
                   onClick={() => setSelectedIndex(i)}
                   className="group block w-full text-left focus:outline-none"
                   aria-label={`View ${img.title}`}
                 >
-                  <div className={`${img.aspect} w-full overflow-hidden bg-[#F5F6F8]`}>
+                  <div className={`${img.aspect} w-full overflow-hidden bg-[#FFFFFF] border border-[#142C45]/10`}>
                     <img
                       src={assetUrl(img.src)}
+                      srcSet={portfolioSrcSet(img.src)}
+                      sizes="(max-width: 767px) 92vw, 48vw"
                       alt={img.title}
-                      className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700"
+                      className={`${
+                        i % 3 === 0 ? 'gsap-gallery-parallax ' : ''
+                      }w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700`}
                       loading={i < 4 ? 'eager' : 'lazy'}
                       decoding="async"
                       fetchPriority={i < 2 ? 'high' : 'auto'}
                     />
                   </div>
-                  <p className="mt-2.5 text-xs uppercase tracking-[0.18em] text-[#64748B] group-hover:text-[#142C45] transition-colors">
+                  <p className="mt-2.5 text-xs uppercase tracking-[0.18em] text-[#142C45]/60 group-hover:text-[#142C45] transition-colors">
                     {img.title}
                   </p>
                 </button>
@@ -216,6 +303,7 @@ export default function Gallery() {
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </PageTransition>
   );
 }

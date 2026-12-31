@@ -8,6 +8,10 @@ export const Navbar = () => {
   const [location] = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [heroRevealed, setHeroRevealed] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    return location !== '/' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -27,6 +31,16 @@ export const Navbar = () => {
 
   useEffect(() => {
     setMobileMenuOpen(false);
+    if (location !== '/' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setHeroRevealed(true);
+      return;
+    }
+    const onHeroReveal = (e: Event) => {
+      const detail = (e as CustomEvent<{ visible: boolean }>).detail;
+      setHeroRevealed(Boolean(detail?.visible));
+    };
+    window.addEventListener('sushma:hero-reveal', onHeroReveal);
+    return () => window.removeEventListener('sushma:hero-reveal', onHeroReveal);
   }, [location]);
 
   useEffect(() => {
@@ -63,153 +77,155 @@ export const Navbar = () => {
     <>
       {/* Scroll progress bar in Signature Red */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-[2px] bg-[#D92F26] origin-left z-50 pointer-events-none"
+        className={`fixed top-0 left-0 right-0 h-[2px] bg-[#D92F26] origin-left z-50 pointer-events-none transition-opacity duration-300 ${
+          location === '/' && !heroRevealed ? 'opacity-0 invisible' : 'opacity-100 visible'
+        }`}
         style={{ scaleX }}
       />
 
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          isTransparent
-            ? 'bg-transparent border-b border-transparent py-4'
-            : isScrolled
-            ? 'bg-white/95 backdrop-blur-md border-b border-[#E2E6EC] shadow-sm py-3'
-            : 'bg-white/90 backdrop-blur-sm border-b border-[#E2E6EC]/70 py-4'
+        className={`fixed top-3 left-3 right-3 sm:right-auto sm:top-7 sm:left-7 z-40 transition-all duration-500 ${
+          location === '/' && !heroRevealed
+            ? 'opacity-0 pointer-events-none invisible'
+            : 'opacity-100 pointer-events-auto visible'
         }`}
       >
-        <div className="container mx-auto px-4 sm:px-6 md:px-12 flex items-center justify-between">
-          {/* Logo */}
-          <Link href="/" onClick={handleLogoClick} className="group flex items-center gap-3 cursor-pointer">
+        <div className="relative w-full sm:w-auto min-h-[68px] sm:min-h-0 inline-flex items-center justify-between sm:justify-start gap-2 sm:gap-4 bg-[#FFFFFF]/95 backdrop-blur-md border border-[#142C45]/15 rounded-lg px-2.5 py-2 shadow-2xl">
+          {/* Menu Toggle */}
+          <button
+            type="button"
+            className="w-11 h-11 sm:w-9 sm:h-9 flex items-center justify-center rounded-md border border-[#142C45]/15 bg-white/[0.03] text-[#142C45] hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label="Toggle Navigation Menu"
+            aria-expanded={mobileMenuOpen}
+            data-testid="nav-mobile-toggle"
+          >
+            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
+
+          {/* Brand */}
+          <Link
+            href="/"
+            onClick={handleLogoClick}
+            className="group absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 sm:static sm:translate-x-0 sm:translate-y-0 flex items-center gap-2 cursor-pointer min-w-0"
+          >
             <img
               src={assetUrl('/logo.png')}
               alt="Sushma Digital Studio"
-              className="h-10 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              className="h-[50px] sm:h-6 w-auto object-contain shrink-0"
             />
-            <div className="flex flex-col leading-tight">
-              <span
-                className={`font-serif text-lg sm:text-xl font-bold tracking-wide transition-colors ${
-                  useLightText
-                    ? 'text-white group-hover:text-white/85'
-                    : 'text-[#142C45] group-hover:text-[#D92F26]'
-                }`}
-              >
-                Sushma
-              </span>
-              <span
-                className={`text-[10px] font-bold tracking-[0.22em] uppercase transition-colors ${
-                  useLightText ? 'text-white/85' : 'text-[#D92F26]'
-                }`}
-              >
-                Digital Studio
-              </span>
-            </div>
+            <span className="hidden sm:inline font-serif text-sm font-extrabold tracking-[0.06em] uppercase text-[#142C45] group-hover:text-white transition-colors truncate">
+              Sushma Digital Studio
+            </span>
           </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
-            {navLinks.map((link) => {
-              const isActive = location === link.path;
-              return (
-                <Link
-                  key={link.path}
-                  href={link.path}
-                  className={`relative text-[12px] xl:text-[13px] tracking-[0.16em] uppercase transition-colors py-1 ${
-                    useLightText
-                      ? isActive
-                        ? 'text-white font-bold'
-                        : 'text-white/80 hover:text-white'
-                      : isActive
-                      ? 'text-[#142C45] font-bold'
-                      : 'text-[#64748B] hover:text-[#142C45]'
-                  }`}
-                  data-testid={`nav-link-${link.name.toLowerCase()}`}
-                >
-                  {link.name}
-                  {isActive && (
-                    <motion.span
-                      layoutId="navIndicator"
-                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#D92F26]"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                </Link>
-              );
-            })}
-            <Link
-              href="/contact"
-              className="btn-primary ml-2 shadow-sm"
-              data-testid="nav-book-button"
-            >
-              Book Now
-            </Link>
-          </nav>
-
-          {/* Mobile Toggle */}
-          <button
-            className={`lg:hidden p-2 -mr-2 transition-colors ${
-              useLightText
-                ? 'text-white hover:text-white/80'
-                : 'text-[#142C45] hover:text-[#D92F26]'
-            }`}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Navigation Menu"
-            data-testid="nav-mobile-toggle"
+          {/* Contact Us CTA */}
+          <Link
+            href="/contact"
+            className="inline-flex items-center justify-center min-h-[44px] sm:min-h-0 px-3 sm:px-3.5 py-2 rounded-md border border-[#142C45]/15 bg-white/[0.03] hover:bg-[#D92F26] hover:border-[#D92F26] text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.16em] font-medium text-[#142C45] hover:text-white transition-colors whitespace-nowrap shrink-0"
+            data-testid="nav-book-button"
           >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+            Contact Us
+          </Link>
         </div>
       </header>
 
-      {/* Mobile Menu */}
+      {/* Immersive Editorial Menu Overlay */}
       <div
-        className={`fixed inset-0 bg-white/98 backdrop-blur-xl z-30 transition-transform duration-300 ease-in-out lg:hidden flex flex-col justify-between ${
-          mobileMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
+        className={`fixed inset-0 z-[70] transition-all duration-500 ease-out ${
+          mobileMenuOpen ? 'opacity-100 pointer-events-auto visible' : 'opacity-0 pointer-events-none invisible'
         }`}
       >
-        <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-[#E2E6EC]">
-          <Link href="/" onClick={handleLogoClick} className="flex items-center gap-2.5">
-            <img src={assetUrl('/logo.png')} alt="Sushma Digital Studio" className="h-9 w-auto object-contain" />
-            <div className="flex flex-col leading-tight">
-              <span className="font-serif text-lg font-bold text-[#142C45]">Sushma</span>
-              <span className="text-[#D92F26] text-[9px] font-bold tracking-[0.2em] uppercase">Digital Studio</span>
-            </div>
-          </Link>
-          <button
-            onClick={() => setMobileMenuOpen(false)}
-            className="text-[#64748B] hover:text-[#142C45] p-2"
-            aria-label="Close menu"
-          >
-            <X size={24} />
-          </button>
-        </div>
+        {/* Subtle dark backdrop */}
+        <div
+          className="absolute inset-0 bg-[#FFFFFF]/60 backdrop-blur-sm"
+          onClick={() => setMobileMenuOpen(false)}
+        />
 
-        <div className="flex flex-col items-center justify-center flex-1 gap-6 p-6">
-          {navLinks.map((link) => {
-            const isActive = location === link.path;
-            return (
-              <Link
-                key={link.path}
-                href={link.path}
-                className={`font-serif text-2xl tracking-wide transition-colors ${
-                  isActive ? 'text-[#D92F26] font-bold' : 'text-[#142C45] hover:text-[#D92F26]'
-                }`}
+        <div className="relative z-10 h-full w-full p-3 sm:p-5 flex items-stretch justify-between gap-4 pointer-events-none">
+          {/* Left Floating Navigation Panel */}
+          <div className="pointer-events-auto w-full sm:w-[320px] md:w-[360px] bg-[#FFFFFF]/95 backdrop-blur-xl border border-white/10 rounded-xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl">
+            <div className="flex items-center justify-between">
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-9 h-9 flex items-center justify-center rounded-md border border-[#142C45]/15 bg-white/[0.03] text-[#142C45]/80 hover:text-[#142C45] hover:bg-white/10 transition-colors"
+                aria-label="Close menu"
               >
-                {link.name}
-              </Link>
-            );
-          })}
-        </div>
+                <X size={16} />
+              </button>
+              <span className="text-[10px] uppercase tracking-[0.22em] text-[#142C45]/45 font-medium">
+                Menu
+              </span>
+            </div>
 
-        <div className="p-6 border-t border-[#E2E6EC] flex flex-col items-center gap-3">
-          <Link
-            href="/contact"
-            className="btn-primary w-full max-w-xs text-center"
-            data-testid="nav-mobile-book"
-          >
-            Book Now
-          </Link>
-          <p className="text-[11px] text-[#64748B] uppercase tracking-widest text-center mt-2">
-            Bangalore &bull; 21+ Years Experience
-          </p>
+            <nav className="flex flex-col gap-5 sm:gap-6 my-auto py-8">
+              {navLinks.map((link) => {
+                const isActive = location === link.path;
+                return (
+                  <Link
+                    key={link.path}
+                    href={link.path}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`font-sans text-xl sm:text-2xl uppercase tracking-[0.14em] transition-colors ${
+                      isActive ? 'text-[#D92F26] font-semibold' : 'text-[#142C45]/85 hover:text-[#142C45] font-normal'
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <div className="pt-5 border-t border-white/10 flex flex-col gap-3">
+              <Link
+                href="/contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full text-center py-3 rounded-md text-[11px] uppercase tracking-[0.2em] font-semibold bg-[#D92F26] hover:bg-[#c02820] text-[#142C45] transition-colors"
+                data-testid="nav-mobile-book"
+              >
+                Contact Us
+              </Link>
+              <p className="text-[10px] text-[#142C45]/45 uppercase tracking-[0.2em] text-center">
+                Bangalore &bull; Est. 2005
+              </p>
+            </div>
+          </div>
+
+          {/* Right Stacked Visual Preview Cards (Desktop) */}
+          <div className="hidden lg:flex flex-col gap-3 w-[320px] xl:w-[360px] pointer-events-auto">
+            {[
+              { label: 'About', path: '/about', img: '/portfolio/0I0A3419.webp' },
+              { label: 'Services', path: '/services', img: '/portfolio/0I0A4123.webp' },
+              { label: 'Portfolio', path: '/portfolio', img: '/portfolio/0I0A3445.webp' },
+            ].map((card) => (
+              <Link
+                key={card.path}
+                href={card.path}
+                onClick={() => setMobileMenuOpen(false)}
+                className="group relative flex-1 overflow-hidden rounded-xl border border-white/10 bg-[#FFFFFF] shadow-xl"
+              >
+                <img
+                  src={assetUrl(card.img)}
+                  alt={card.label}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  loading="lazy"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(180deg, rgba(20,44,69,0.05) 35%, rgba(20,44,69,0.78) 100%)',
+                  }}
+                />
+                <div className="absolute bottom-0 right-0 bg-[#FFFFFF] rounded-tl-2xl pl-4 pr-3 pt-2.5 pb-2 flex items-center gap-2.5 text-[#142C45] text-xs font-medium tracking-wide">
+                  <span>{card.label}</span>
+                  <span className="w-7 h-7 rounded-full border border-white/20 flex items-center justify-center text-[11px] group-hover:bg-[#FFFFFF] group-hover:text-[#142C45] transition-colors">
+                    &rarr;
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </>
